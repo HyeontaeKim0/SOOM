@@ -26,12 +26,12 @@ export default function Step1({ data, onChange }: Step1Props) {
       {/* Step Header */}
       <div className="mb-2">
         <span className="text-xs font-bold text-signature">STEP 1 / 4</span>
-        <span className="text-xs text-[#8a8175]"> · 소개</span>
+        <span className="text-xs text-[#737373]"> · 소개</span>
       </div>
-      <h1 className="text-[26px] font-bold text-[#2A241D] leading-tight">
+      <h1 className="text-[26px] font-bold text-[#111111] leading-tight">
         어떤 모임을 만드시나요?
       </h1>
-      <p className="text-[13px] text-[#8a8175] mt-1 mb-6">
+      <p className="text-[13px] text-[#737373] mt-1 mb-6">
         카테고리와 제목, 소개글을 적어주세요
       </p>
 
@@ -40,8 +40,8 @@ export default function Step1({ data, onChange }: Step1Props) {
         {[0, 1, 2, 3].map((step) => (
           <div
             key={step}
-            className={`h-[3px] flex-1 rounded-full ${
-              step === 0 ? "bg-signature" : "bg-[#E5DDD3]"
+            className={`h-[3px] flex-1 rounded-sm ${
+              step === 0 ? "bg-signature" : "bg-[#e5e5e5]"
             }`}
           />
         ))}
@@ -49,7 +49,7 @@ export default function Step1({ data, onChange }: Step1Props) {
 
       {/* Category */}
       <section className="mb-8">
-        <label className="text-sm font-bold text-[#2A241D] mb-3 block">
+        <label className="text-sm font-bold text-[#111111] mb-3 block">
           카테고리 <span className="text-signature">*</span>
         </label>
         <div className="grid grid-cols-3 gap-2">
@@ -62,14 +62,14 @@ export default function Step1({ data, onChange }: Step1Props) {
                 onClick={() => onChange({ category: cat.id })}
                 className={`flex flex-col items-center justify-center gap-1.5 py-4 rounded-xl border-2 transition-colors cursor-pointer ${
                   isSelected
-                    ? "border-signature bg-[#FFF8F0]"
-                    : "border-[#E8E0D6] bg-white hover:border-[#C8B89E]"
+                    ? "border-signature bg-[#fafafa]"
+                    : "border-[#e5e5e5] bg-white hover:border-[#a3a3a3]"
                 }`}
               >
                 <span className="text-2xl">{cat.emoji}</span>
                 <span
                   className={`text-xs font-medium ${
-                    isSelected ? "text-signature" : "text-[#5C5246]"
+                    isSelected ? "text-signature" : "text-[#444444]"
                   }`}
                 >
                   {cat.label}
@@ -83,10 +83,10 @@ export default function Step1({ data, onChange }: Step1Props) {
       {/* Title */}
       <section className="mb-8">
         <div className="flex items-center justify-between mb-2">
-          <label className="text-sm font-bold text-[#2A241D]">
+          <label className="text-sm font-bold text-[#111111]">
             모임 제목 <span className="text-signature">*</span>
           </label>
-          <span className="text-xs text-[#8a8175]">
+          <span className="text-xs text-[#737373]">
             {data.title.length} / {TITLE_MAX}
           </span>
         </div>
@@ -98,17 +98,17 @@ export default function Step1({ data, onChange }: Step1Props) {
               onChange({ title: e.target.value });
           }}
           placeholder="예: 북한산 백운대 새벽 등반"
-          className="w-full px-4 py-3 rounded-xl border border-[#E8E0D6] bg-white text-sm text-[#2A241D] placeholder:text-[#B8AD9E] focus:outline-none focus:border-signature transition-colors"
+          className="w-full px-4 py-3 rounded-xl border border-[#e5e5e5] bg-white text-sm text-[#111111] placeholder:text-[#a3a3a3] focus:outline-none focus:border-signature transition-colors"
         />
       </section>
 
       {/* Description */}
       <section className="mb-8">
         <div className="flex items-center justify-between mb-2">
-          <label className="text-sm font-bold text-[#2A241D]">
+          <label className="text-sm font-bold text-[#111111]">
             소개글 <span className="text-signature">*</span>
           </label>
-          <span className="text-xs text-[#8a8175]">
+          <span className="text-xs text-[#737373]">
             {data.description.length} / {DESC_MAX}
           </span>
         </div>
@@ -120,13 +120,13 @@ export default function Step1({ data, onChange }: Step1Props) {
           }}
           placeholder={`어떤 분위기의 모임인지, 무엇을 함께할지 적어주세요.\n\n예) 동트는 백운대 정상에서 일출 보고 내려옵니다. 5시간 코스, 가벼운 등산 경험 있는 분 환영해요.`}
           rows={5}
-          className="w-full px-4 py-3 rounded-xl border border-[#E8E0D6] bg-white text-sm text-[#2A241D] placeholder:text-[#B8AD9E] resize-none focus:outline-none focus:border-signature transition-colors"
+          className="w-full px-4 py-3 rounded-xl border border-[#e5e5e5] bg-white text-sm text-[#111111] placeholder:text-[#a3a3a3] resize-none focus:outline-none focus:border-signature transition-colors"
         />
       </section>
 
       {/* Representative Image */}
       <section className="mb-8">
-        <label className="text-sm font-bold text-[#2A241D] mb-3 block">
+        <label className="text-sm font-bold text-[#111111] mb-3 block">
           대표 이미지 <span className="text-signature">*</span>
         </label>
 
@@ -140,7 +140,7 @@ export default function Step1({ data, onChange }: Step1Props) {
             <button
               type="button"
               onClick={() => onChange({ image: "" })}
-              className="absolute top-3 right-3 px-3 py-1 bg-[#2A241D]/70 text-white text-xs rounded-md hover:bg-[#2A241D]/90 transition-colors cursor-pointer"
+              className="absolute top-3 right-3 px-3 py-1 bg-[#111111]/70 text-white text-xs rounded-md hover:bg-[#111111]/90 transition-colors cursor-pointer"
             >
               제거
             </button>
@@ -156,7 +156,7 @@ export default function Step1({ data, onChange }: Step1Props) {
               className={`shrink-0 w-20 h-14 rounded-lg overflow-hidden border-2 transition-colors cursor-pointer ${
                 data.image === img
                   ? "border-signature"
-                  : "border-transparent hover:border-[#C8B89E]"
+                  : "border-transparent hover:border-[#a3a3a3]"
               }`}
             >
               <img

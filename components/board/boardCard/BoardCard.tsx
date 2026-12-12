@@ -19,16 +19,16 @@ export default function BoardCard({
   });
 
   return (
-    <div className="flex flex-col w-full rounded-2xl bg-white overflow-hidden shadow-sm border border-gray-100 px-6 py-5 gap-3 cursor-pointer hover:shadow-md transition-shadow">
+    <div className="flex flex-col w-full rounded-2xl bg-white overflow-hidden shadow-sm border border-neutral-200 px-6 py-5 gap-3 cursor-pointer hover:shadow-md transition-shadow">
       {/* 상단: 카테고리 + 제목 */}
       <div className="flex flex-col gap-1.5">
-        <span className="text-xs font-semibold text-signature bg-signature/15 rounded-full px-3 py-1 w-fit">
+        <span className="text-xs font-semibold text-signature bg-signature/15 rounded-sm px-3 py-1 w-fit">
           {BOARD_CATEGORY_LABELS[post.category] ?? post.category}
         </span>
-        <h3 className="text-base font-bold text-[#2A241D] leading-snug line-clamp-1">
+        <h3 className="text-base font-bold text-[#111111] leading-snug line-clamp-1">
           {post.title}
         </h3>
-        <p className="text-sm text-[#8C8478] leading-relaxed line-clamp-2">
+        <p className="text-sm text-[#737373] leading-relaxed line-clamp-2">
           {post.content}
         </p>
       </div>
@@ -39,7 +39,7 @@ export default function BoardCard({
           {post.tags.map((tag) => (
             <span
               key={tag}
-              className="text-xs text-[#5f7a4a] bg-[#f1f5e8] rounded-full px-2 py-0.5"
+              className="text-xs text-[#333333] bg-[#f5f5f5] rounded-sm px-2 py-0.5"
             >
               #{tag}
             </span>
@@ -48,9 +48,9 @@ export default function BoardCard({
       )}
 
       {/* 하단: 작성자 + 날짜 + 조회/댓글 */}
-      <div className="flex items-center justify-between text-xs text-[#8C8478] border-t border-gray-50 pt-3">
+      <div className="flex items-center justify-between text-xs text-[#737373] border-t border-neutral-200 pt-3">
         <div className="flex items-center gap-2">
-          <span className="font-semibold text-[#6B6358]">
+          <span className="font-semibold text-[#555555]">
             {post.author.displayName}
           </span>
           <span>·</span>

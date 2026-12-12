@@ -43,12 +43,12 @@ export default function Step4({ data }: Step4Props) {
       {/* Step Header */}
       <div className="mb-2">
         <span className="text-xs font-bold text-signature">STEP 4 / 4</span>
-        <span className="text-xs text-[#8a8175]"> · 미리보기</span>
+        <span className="text-xs text-[#737373]"> · 미리보기</span>
       </div>
-      <h1 className="text-[26px] font-bold text-[#2A241D] leading-tight">
+      <h1 className="text-[26px] font-bold text-[#111111] leading-tight">
         이대로 게시할까요?
       </h1>
-      <p className="text-[13px] text-[#8a8175] mt-1 mb-6">
+      <p className="text-[13px] text-[#737373] mt-1 mb-6">
         게시 전 마지막으로 한 번만 확인해주세요
       </p>
 
@@ -57,22 +57,22 @@ export default function Step4({ data }: Step4Props) {
         {[0, 1, 2, 3].map((step) => (
           <div
             key={step}
-            className="h-[3px] flex-1 rounded-full bg-signature"
+            className="h-[3px] flex-1 rounded-sm bg-signature"
           />
         ))}
       </div>
 
       {/* Notice */}
-      <div className="flex items-start gap-3 px-5 py-4 bg-[#F4EFE6] rounded-xl mb-8">
-        <span className="text-[#8a8175] text-sm mt-0.5">ⓘ</span>
-        <p className="text-sm text-[#5C5246] leading-relaxed">
+      <div className="flex items-start gap-3 px-5 py-4 bg-[#f5f5f5] rounded-xl mb-8">
+        <span className="text-[#737373] text-sm mt-0.5">ⓘ</span>
+        <p className="text-sm text-[#444444] leading-relaxed">
           모임을 게시하면 호스트로서 책임이 따라요. 모임 일정·장소를 지키고,
           참가자들과 약속한 분위기를 만들어주세요.
         </p>
       </div>
 
       {/* Preview Card */}
-      <div className="bg-white rounded-2xl border border-[#E8E0D6] overflow-hidden">
+      <div className="bg-white rounded-2xl border border-[#e5e5e5] overflow-hidden">
         {/* Image */}
         {data.image ? (
           <div className="relative w-full h-56">
@@ -86,8 +86,8 @@ export default function Step4({ data }: Step4Props) {
             </span>
           </div>
         ) : (
-          <div className="relative w-full h-56 bg-[#E8E0D6] flex items-center justify-center">
-            <span className="text-sm text-[#8a8175]">이미지 미선택</span>
+          <div className="relative w-full h-56 bg-[#e5e5e5] flex items-center justify-center">
+            <span className="text-sm text-[#737373]">이미지 미선택</span>
             <span className="absolute top-3 left-3 px-3 py-1 bg-signature text-white text-xs font-medium rounded-md">
               대표 이미지
             </span>
@@ -98,14 +98,14 @@ export default function Step4({ data }: Step4Props) {
           {/* Category & Filter Tags */}
           <div className="flex gap-2 mb-3 flex-wrap">
             {data.category && (
-              <span className="px-3 py-1 bg-[#FFF8F0] text-signature text-xs font-medium rounded-full border border-signature/30">
+              <span className="px-3 py-1 bg-[#fafafa] text-signature text-xs font-medium rounded-sm border border-signature/30">
                 {CATEGORY_LABELS[data.category] ?? data.category}
               </span>
             )}
             {data.filter.map((f) => (
               <span
                 key={f}
-                className="px-3 py-1 bg-[#FFF8F0] text-signature text-xs font-medium rounded-full border border-signature/30"
+                className="px-3 py-1 bg-[#fafafa] text-signature text-xs font-medium rounded-sm border border-signature/30"
               >
                 {FILTER_LABELS[f] ?? f}
               </span>
@@ -114,41 +114,41 @@ export default function Step4({ data }: Step4Props) {
 
           {/* Title & Description */}
           <h2
-            className={`text-xl font-bold mb-2 ${data.title ? "text-[#2A241D]" : "text-[#B8AD9E]"}`}
+            className={`text-xl font-bold mb-2 ${data.title ? "text-[#111111]" : "text-[#a3a3a3]"}`}
           >
             {data.title || "모임 제목을 입력해주세요"}
           </h2>
           <p
-            className={`text-sm mb-6 ${data.description ? "text-[#5C5246]" : "text-[#B8AD9E]"}`}
+            className={`text-sm mb-6 ${data.description ? "text-[#444444]" : "text-[#a3a3a3]"}`}
           >
             {data.description || "소개글을 입력해주세요"}
           </p>
 
           {/* Details Grid */}
-          <div className="grid grid-cols-2 gap-y-5 gap-x-6 py-5 border-t border-[#E8E0D6]">
+          <div className="grid grid-cols-2 gap-y-5 gap-x-6 py-5 border-t border-[#e5e5e5]">
             <div>
-              <div className="flex items-center gap-1.5 text-xs text-[#8a8175] mb-1">
+              <div className="flex items-center gap-1.5 text-xs text-[#737373] mb-1">
                 <span>📅</span> 일정
               </div>
-              <p className="text-sm font-bold text-[#2A241D]">
+              <p className="text-sm font-bold text-[#111111]">
                 {formatDate(data.date)}
                 {data.time ? ` · ${data.time}` : ""}
               </p>
-              <p className="text-xs text-[#8a8175] mt-0.5">
+              <p className="text-xs text-[#737373] mt-0.5">
                 {data.duration} 예상
               </p>
             </div>
 
             <div>
-              <div className="flex items-center gap-1.5 text-xs text-[#8a8175] mb-1">
+              <div className="flex items-center gap-1.5 text-xs text-[#737373] mb-1">
                 <span>📍</span> 장소
               </div>
-              <p className="text-sm font-bold text-[#2A241D]">
+              <p className="text-sm font-bold text-[#111111]">
                 {data.isOnline
                   ? "온라인"
                   : data.location || "장소 미입력"}
               </p>
-              <p className="text-xs text-[#8a8175] mt-0.5">
+              <p className="text-xs text-[#737373] mt-0.5">
                 {data.isOnline
                   ? "온라인 모임"
                   : "시작 24시간 전 주소 공개"}
@@ -156,21 +156,21 @@ export default function Step4({ data }: Step4Props) {
             </div>
 
             <div>
-              <div className="flex items-center gap-1.5 text-xs text-[#8a8175] mb-1">
+              <div className="flex items-center gap-1.5 text-xs text-[#737373] mb-1">
                 <span>👥</span> 정원
               </div>
-              <p className="text-sm font-bold text-[#2A241D]">
+              <p className="text-sm font-bold text-[#111111]">
                 {data.maxParticipants}명
               </p>
-              <p className="text-xs text-[#8a8175] mt-0.5">호스트 포함</p>
+              <p className="text-xs text-[#737373] mt-0.5">호스트 포함</p>
             </div>
 
             <div>
-              <div className="flex items-center gap-1.5 text-xs text-[#8a8175] mb-1">
+              <div className="flex items-center gap-1.5 text-xs text-[#737373] mb-1">
                 <span>🎫</span> 참가비
               </div>
-              <p className="text-sm font-bold text-[#2A241D]">{data.price}</p>
-              <p className="text-xs text-[#8a8175] mt-0.5">
+              <p className="text-sm font-bold text-[#111111]">{data.price}</p>
+              <p className="text-xs text-[#737373] mt-0.5">
                 {data.price === "무료" ? "비용 없음" : "현장 결제"}
               </p>
             </div>
@@ -178,11 +178,11 @@ export default function Step4({ data }: Step4Props) {
 
           {/* Hashtags */}
           {data.tags.length > 0 && (
-            <div className="flex gap-2 pt-5 border-t border-[#E8E0D6] flex-wrap">
+            <div className="flex gap-2 pt-5 border-t border-[#e5e5e5] flex-wrap">
               {data.tags.map((tag) => (
                 <span
                   key={tag}
-                  className="px-3 py-1 bg-[#F4EFE6] text-[#5C5246] text-xs rounded-full"
+                  className="px-3 py-1 bg-[#f5f5f5] text-[#444444] text-xs rounded-sm"
                 >
                   #{tag}
                 </span>
@@ -191,13 +191,13 @@ export default function Step4({ data }: Step4Props) {
           )}
 
           {/* Host Info */}
-          <div className="flex items-center gap-3 mt-5 pt-5 border-t border-[#E8E0D6]">
-            <div className="w-10 h-10 rounded-full bg-[#FFF8F0] border border-signature/30 flex items-center justify-center text-signature font-bold text-sm">
+          <div className="flex items-center gap-3 mt-5 pt-5 border-t border-[#e5e5e5]">
+            <div className="w-10 h-10 rounded-sm bg-[#fafafa] border border-signature/30 flex items-center justify-center text-signature font-bold text-sm">
               나
             </div>
             <div>
-              <p className="text-sm font-bold text-[#2A241D]">나 · 호스트</p>
-              <p className="text-xs text-[#8a8175]">이번이 첫 모임이에요</p>
+              <p className="text-sm font-bold text-[#111111]">나 · 호스트</p>
+              <p className="text-xs text-[#737373]">이번이 첫 모임이에요</p>
             </div>
           </div>
         </div>

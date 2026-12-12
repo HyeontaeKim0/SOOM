@@ -58,13 +58,13 @@ export default function CreateBoardPage() {
   };
 
   return (
-    <div className="flex flex-1 bg-[#FBF7F3] font-sans w-full">
+    <div className="flex flex-1 bg-[#ffffff] font-sans w-full">
       <div className="flex flex-col w-full max-w-3xl mx-auto px-4 py-5 md:px-8 md:py-10 gap-6">
         {/* 카드 영역 */}
-        <div className="flex flex-col gap-5 bg-white rounded-2xl shadow-sm border border-gray-100 px-4 py-5 md:px-8 md:py-8">
+        <div className="flex flex-col gap-5 bg-white rounded-2xl shadow-sm border border-neutral-200 px-4 py-5 md:px-8 md:py-8">
           {/* 카테고리 */}
           <div className="flex flex-col gap-2">
-            <label className="text-sm font-bold text-[#4A4A4A]">
+            <label className="text-sm font-bold text-[#333333]">
               카테고리 <span className="text-red-400">*</span>
             </label>
             <div className="flex flex-wrap gap-2">
@@ -75,10 +75,10 @@ export default function CreateBoardPage() {
                     key={key}
                     type="button"
                     onClick={() => setCategory(key)}
-                    className={`px-4 py-1.5 rounded-full text-sm font-semibold border transition-colors ${
+                    className={`px-4 py-1.5 rounded-sm text-sm font-semibold border transition-colors ${
                       category === key
                         ? "bg-signature text-white border-signature"
-                        : "bg-white text-[#6B6358] border-[#E0D9D0] hover:border-signature hover:text-signature"
+                        : "bg-white text-[#555555] border-[#e5e5e5] hover:border-signature hover:text-signature"
                     }`}
                   >
                     {label}
@@ -89,7 +89,7 @@ export default function CreateBoardPage() {
 
           {/* 제목 */}
           <div className="flex flex-col gap-2">
-            <label className="text-sm font-bold text-[#4A4A4A]">
+            <label className="text-sm font-bold text-[#333333]">
               제목 <span className="text-red-400">*</span>
             </label>
             <input
@@ -98,9 +98,9 @@ export default function CreateBoardPage() {
               onChange={(e) => setTitle(e.target.value)}
               placeholder="제목을 입력해주세요"
               maxLength={100}
-              className="w-full border border-[#E0D9D0] rounded-xl px-4 py-3 text-sm text-[#2A241D] placeholder-[#C0B8B0] focus:outline-none focus:border-signature transition-colors"
+              className="w-full border border-[#e5e5e5] rounded-xl px-4 py-3 text-sm text-[#111111] placeholder-[#a3a3a3] focus:outline-none focus:border-signature transition-colors"
             />
-            <div className="text-right text-xs text-[#C0B8B0]">
+            <div className="text-right text-xs text-[#a3a3a3]">
               {title.length}/100
             </div>
           </div>
@@ -110,7 +110,7 @@ export default function CreateBoardPage() {
 
           {/* 본문 */}
           <div className="flex flex-col gap-2">
-            <label className="text-sm font-bold text-[#4A4A4A]">
+            <label className="text-sm font-bold text-[#333333]">
               내용 <span className="text-red-400">*</span>
             </label>
             <textarea
@@ -119,32 +119,32 @@ export default function CreateBoardPage() {
               placeholder="내용을 입력해주세요"
               maxLength={3000}
               rows={12}
-              className="w-full border border-[#E0D9D0] rounded-xl px-4 py-3 text-sm text-[#2A241D] placeholder-[#C0B8B0] focus:outline-none focus:border-signature transition-colors resize-none leading-relaxed"
+              className="w-full border border-[#e5e5e5] rounded-xl px-4 py-3 text-sm text-[#111111] placeholder-[#a3a3a3] focus:outline-none focus:border-signature transition-colors resize-none leading-relaxed"
             />
-            <div className="text-right text-xs text-[#C0B8B0]">
+            <div className="text-right text-xs text-[#a3a3a3]">
               {content.length}/3000
             </div>
           </div>
 
           {/* 태그 */}
           <div className="flex flex-col gap-2">
-            <label className="text-sm font-bold text-[#4A4A4A]">
+            <label className="text-sm font-bold text-[#333333]">
               태그{" "}
-              <span className="text-xs text-[#C0B8B0] font-normal">
+              <span className="text-xs text-[#a3a3a3] font-normal">
                 (최대 5개, Enter 또는 쉼표로 추가)
               </span>
             </label>
-            <div className="flex flex-wrap items-center gap-2 border border-[#E0D9D0] rounded-xl px-4 py-3 min-h-[48px] focus-within:border-signature transition-colors">
+            <div className="flex flex-wrap items-center gap-2 border border-[#e5e5e5] rounded-xl px-4 py-3 min-h-[48px] focus-within:border-signature transition-colors">
               {tags.map((tag) => (
                 <span
                   key={tag}
-                  className="flex items-center gap-1 text-xs text-[#5f7a4a] bg-[#f1f5e8] rounded-full px-3 py-1"
+                  className="flex items-center gap-1 text-xs text-[#333333] bg-[#f5f5f5] rounded-sm px-3 py-1"
                 >
                   #{tag}
                   <button
                     type="button"
                     onClick={() => removeTag(tag)}
-                    className="ml-1 text-[#5f7a4a] hover:text-red-400 transition-colors text-xs leading-none"
+                    className="ml-1 text-[#333333] hover:text-red-400 transition-colors text-xs leading-none"
                     aria-label={`${tag} 태그 삭제`}
                   >
                     ×
@@ -158,7 +158,7 @@ export default function CreateBoardPage() {
                   onChange={(e) => setTagInput(e.target.value)}
                   onKeyDown={handleTagKeyDown}
                   placeholder={tags.length === 0 ? "#태그 입력" : ""}
-                  className="flex-1 min-w-[100px] text-sm text-[#2A241D] placeholder-[#C0B8B0] focus:outline-none bg-transparent"
+                  className="flex-1 min-w-[100px] text-sm text-[#111111] placeholder-[#a3a3a3] focus:outline-none bg-transparent"
                 />
               )}
             </div>
@@ -170,7 +170,7 @@ export default function CreateBoardPage() {
           <button
             type="button"
             onClick={() => router.back()}
-            className="flex-1 md:flex-none px-6 py-3 rounded-xl text-sm font-semibold text-[#6B6358] border border-[#E0D9D0] hover:bg-[#F5F0EB] transition-colors"
+            className="flex-1 md:flex-none px-6 py-3 rounded-xl text-sm font-semibold text-[#555555] border border-[#e5e5e5] hover:bg-[#f5f5f5] transition-colors"
           >
             취소
           </button>
@@ -180,8 +180,8 @@ export default function CreateBoardPage() {
             disabled={!isValid}
             className={`flex-1 md:flex-none px-6 py-3 rounded-xl text-sm font-semibold transition-colors ${
               isValid
-                ? "bg-[#2A241D] text-white hover:bg-[#3D3530]"
-                : "bg-[#C0B8B0] text-white cursor-not-allowed"
+                ? "bg-[#111111] text-white hover:bg-[#333333]"
+                : "bg-[#a3a3a3] text-white cursor-not-allowed"
             }`}
           >
             {isLoading ? "등록 중..." : "등록하기"}

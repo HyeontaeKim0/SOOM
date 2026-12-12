@@ -5,7 +5,7 @@ export default function CreateMeetingButton() {
   const router = useRouter();
   return (
     <Button
-      className="bg-[#2A241D] text-white rounded-xl w-full h-[50px]"
+      className="bg-[#111111] text-white rounded-xl w-full h-[50px]"
       onPress={() => {
         router.push("/meeting/create");
       }}

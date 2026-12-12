@@ -46,7 +46,7 @@ export default async function MeetingPage({
     .map(([tag]) => tag);
 
   return (
-    <div className="flex flex-1 bg-[#FBF7F3] font-sans w-full mx-auto px-[220px]">
+    <div className="flex flex-1 bg-[#ffffff] font-sans w-full mx-auto px-[220px]">
       <div className="py-[50px] px-[40px] w-[320px] shrink-0">
         <CreateMeetingButton />
         <Suspense>
@@ -70,11 +70,11 @@ export default async function MeetingPage({
             </span>
             님, 관심 있는 모임에 참여해보세요.
           </span>
-          <div className="w-full h-px bg-[#E0E0E0] mt-5 mb-3"></div>
+          <div className="w-full h-px bg-[#e5e5e5] mt-5 mb-3"></div>
         </div>
         <div className=" flex flex-col gap-4">
           {meetings.length === 0 ? (
-            <div className="flex flex-col items-center justify-center py-20 text-[#8a8175]">
+            <div className="flex flex-col items-center justify-center py-20 text-[#737373]">
               <span className="text-4xl mb-4">📭</span>
               <p className="text-lg font-bold mb-1">아직 모임이 없어요</p>
               <p className="text-sm">첫 번째 모임을 만들어보세요!</p>

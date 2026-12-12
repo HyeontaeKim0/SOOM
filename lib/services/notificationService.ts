@@ -9,6 +9,7 @@ const notificationInclude = {
   comment: {
     select: {
       content: true,
+      authorTeam: true,
       post: { select: { title: true } },
     },
   },
@@ -24,7 +25,11 @@ function toNotificationItem(
     actorId: string;
     readAt: Date | null;
     createdAt: Date;
-    comment: { content: string; post: { title: string } };
+    comment: {
+      content: string;
+      authorTeam: string | null;
+      post: { title: string };
+    };
     actor: { role: "USER" | "ADMIN" };
   },
 ): NotificationItem {
@@ -38,6 +43,7 @@ function toNotificationItem(
     actorName: getDisplayName({
       userId: notification.actorId,
       role: notification.actor.role,
+      team: notification.comment.authorTeam,
     }),
     readAt: notification.readAt?.toISOString() ?? null,
     createdAt: notification.createdAt.toISOString(),

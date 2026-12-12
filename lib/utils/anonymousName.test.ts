@@ -41,3 +41,13 @@ describe("getDisplayName", () => {
     );
   });
 });
+
+describe("팀별 익명 이름", () => {
+  it("팀 호칭을 쓰고 번호는 팀이 달라도 같다", () => {
+    const lion = getDisplayName({ userId: "u1", team: "samsung" });
+    const bear = getDisplayName({ userId: "u1", team: "doosan" });
+
+    expect(lion).toMatch(/^지나가는 사자 \d{4}$/);
+    expect(bear).toBe(lion.replace("사자", "곰"));
+  });
+});

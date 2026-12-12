@@ -14,14 +14,14 @@ import CommentSection from "@/components/board/boardDetail/CommentSection";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { requireUser } from "@/lib/auth/requireUser";
+import { requireTeamUser } from "@/lib/auth/requireTeamUser";
 
 export async function generateMetadata({
   params,
 }: {
   params: Promise<{ id: string }>;
 }): Promise<Metadata> {
-  await requireUser();
+  await requireTeamUser();
   const { id } = await params;
   const post = await getBoardPostById(id);
 
@@ -50,7 +50,7 @@ export default async function BoardDetailPage({
 }: {
   params: Promise<{ id: string }>;
 }) {
-  await requireUser();
+  await requireTeamUser();
   const { id } = await params;
   const [post, session] = await Promise.all([getBoardPostById(id), auth()]);
 
@@ -74,12 +74,12 @@ export default async function BoardDetailPage({
   const publicPost = presentBoardPost(rawPost, currentUserId);
 
   return (
-    <div className="flex flex-1 bg-[#FBF7F3] font-sans w-full">
+    <div className="flex flex-1 bg-[#ffffff] font-sans w-full">
       <div className="flex flex-col w-full max-w-3xl mx-auto px-4 py-5 md:px-8 md:py-10 gap-4 md:gap-6">
         {/* 뒤로가기 */}
         <Link
           href="/board"
-          className="flex items-center gap-1.5 text-sm text-[#8C8478] hover:text-[#2A241D] transition-colors w-fit"
+          className="flex items-center gap-1.5 text-sm text-[#737373] hover:text-[#111111] transition-colors w-fit"
         >
           <svg
             width="16"
@@ -102,7 +102,7 @@ export default async function BoardDetailPage({
         />
 
         {/* 댓글 섹션 */}
-        <div className="bg-white rounded-2xl shadow-sm border border-gray-100 px-4 py-5 md:px-8 md:py-6">
+        <div className="bg-white rounded-2xl shadow-sm border border-neutral-200 px-4 py-5 md:px-8 md:py-6">
           <CommentSection
             postId={post.id}
             comments={comments}

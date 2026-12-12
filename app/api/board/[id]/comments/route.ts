@@ -64,6 +64,7 @@ export async function POST(
     const comment = await createBoardComment({
       postId,
       authorId: session.user.id,
+      authorTeam: session.user.team,
       content,
       parentId,
       depth,

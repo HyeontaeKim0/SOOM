@@ -6,12 +6,11 @@ import InAppBrowserNotice from "@/components/common/InAppBrowserNotice";
 
 import { AuthSessionProvider } from "@/components/auth/session-provider";
 import { QueryProvider } from "@/components/providers/query-provider";
-import titleLogo from "@/assets/logo/TitleLogo.png";
 import { getSiteUrl } from "@/lib/utils/siteUrl";
 import "./globals.css";
 
 const SITE_DESCRIPTION =
-  "20-30대 라이프스테이지 기반 커뮤니티. 게시판, 모임, 인기 글을 통해 결이 맞는 사람들과 연결하세요.";
+  "응원하는 팀의 경기 일정과 예매 링크, 그리고 야구 커뮤니티.";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -26,23 +25,20 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(getSiteUrl()),
   title: {
-    default: "숨 돌리는 곳 - SOOM",
-    template: "숨 돌리는 곳 - SOOM",
-  },
-  icons: {
-    icon: titleLogo.src,
+    default: "SUNDAY PPATTA",
+    template: "%s - SUNDAY PPATTA",
   },
   description: SITE_DESCRIPTION,
   openGraph: {
     type: "website",
     locale: "ko_KR",
-    siteName: "SOOM",
-    title: "숨 돌리는 곳 - SOOM",
+    siteName: "SUNDAY PPATTA",
+    title: "SUNDAY PPATTA",
     description: SITE_DESCRIPTION,
   },
   twitter: {
     card: "summary",
-    title: "숨 돌리는 곳 - SOOM",
+    title: "SUNDAY PPATTA",
     description: SITE_DESCRIPTION,
   },
   robots: {
@@ -72,7 +68,7 @@ export default async function RootLayout({
       lang="ko"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="flex min-h-full flex-col bg-[#FBF7F3] pb-16 md:pb-0">
+      <body className="flex min-h-full flex-col bg-[#ffffff] pb-16 md:pb-0">
         <AuthSessionProvider>
           <QueryProvider>
             <NavBar />

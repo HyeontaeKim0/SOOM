@@ -12,12 +12,12 @@ export default function UserCommentsSection({
     <section className="flex flex-col gap-4 w-full">
       {!hideHeader && (
         <div className="flex items-center gap-2">
-          <h2 className="text-lg font-bold text-[#2A241D]">작성한 댓글</h2>
-          <span className="text-sm text-[#8C8478]">({comments.length}개)</span>
+          <h2 className="text-lg font-bold text-[#111111]">작성한 댓글</h2>
+          <span className="text-sm text-[#737373]">({comments.length}개)</span>
         </div>
       )}
       {comments.length === 0 ? (
-        <div className="flex flex-col items-center justify-center py-12 rounded-2xl bg-white border border-gray-100 text-[#8C8478]">
+        <div className="flex flex-col items-center justify-center py-12 rounded-2xl bg-white border border-neutral-200 text-[#737373]">
           <span className="text-3xl mb-3">💬</span>
           <p className="text-sm font-semibold">아직 작성한 댓글이 없어요</p>
           <Link
@@ -48,13 +48,13 @@ function CommentItem({ comment }: { comment: UserBoardComment }) {
   return (
     <Link
       href={`/board/${comment.post.id}`}
-      className="flex flex-col gap-2 rounded-2xl bg-white border border-gray-100 shadow-sm px-5 py-4 hover:shadow-md transition-shadow"
+      className="flex flex-col gap-2 rounded-2xl bg-white border border-neutral-200 shadow-sm px-5 py-4 hover:shadow-md transition-shadow"
     >
-      <p className="text-sm text-[#2A241D] leading-relaxed line-clamp-2">
+      <p className="text-sm text-[#111111] leading-relaxed line-clamp-2">
         {comment.content}
       </p>
-      <div className="flex items-center justify-between text-xs text-[#8C8478] border-t border-gray-50 pt-2">
-        <span className="font-semibold text-[#6B6358] line-clamp-1">
+      <div className="flex items-center justify-between text-xs text-[#737373] border-t border-neutral-200 pt-2">
+        <span className="font-semibold text-[#555555] line-clamp-1">
           {comment.post.title}
         </span>
         <span className="shrink-0 ml-2">{formattedDate}</span>

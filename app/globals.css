@@ -4,22 +4,22 @@
 :root {
   --background: #ffffff;
   --foreground: #171717;
+
+  /* 임시 흑백 테마. HeroUI와 Tailwind의 rounded-* 는 모두 --radius 에서 계산된다. */
+  --radius: 0.125rem;
+  --field-radius: 0.125rem;
+  --accent: #000000;
+  --accent-foreground: #ffffff;
+  --focus: #000000;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --color-signature: #d97b2c;
-  --color-text-signature: #4a4a4a;
+  --color-signature: #000000;
+  --color-text-signature: #333333;
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #fbf7f3;
-    --foreground: #171717;
-  }
 }
 
 body {

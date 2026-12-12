@@ -14,12 +14,12 @@ import {
 } from "@/lib/services/boardService";
 import { presentBoardPosts } from "@/lib/utils/boardPresenter";
 import type { Metadata } from "next";
-import { requireUser } from "@/lib/auth/requireUser";
+import { requireTeamUser } from "@/lib/auth/requireTeamUser";
 
 export const metadata: Metadata = {
-  title: "게시판",
+  title: "커뮤니티",
   description:
-    "자유, 질문, 후기, 정보 카테고리의 20-30대 커뮤니티 게시판입니다.",
+    "자유, 질문, 후기, 정보를 나누는 야구 커뮤니티입니다.",
   alternates: {
     canonical: "/board",
   },
@@ -30,7 +30,7 @@ export default async function BoardPage({
 }: {
   searchParams: Promise<{ category?: string }>;
 }) {
-  await requireUser();
+  await requireTeamUser();
   const { category } = await searchParams;
 
   const [rawPosts, rawHotPosts] = await Promise.all([
@@ -72,7 +72,7 @@ export default async function BoardPage({
     .map(([tag]) => tag);
 
   return (
-    <div className="flex flex-1 bg-[#FBF7F3] font-sans w-full">
+    <div className="flex flex-1 bg-[#ffffff] font-sans w-full">
       {/* 모바일: 단일 컬럼 / 데스크탑: 사이드바 + 콘텐츠 */}
       <div className="flex w-full max-w-6xl mx-auto">
         {/* 데스크탑 사이드바 */}
@@ -119,13 +119,13 @@ export default async function BoardPage({
             <span className="text-sm text-text-signature mt-1">
               <BoardGreeting />
             </span>
-            <div className="w-full h-px bg-[#E0E0E0] mt-4 mb-2"></div>
+            <div className="w-full h-px bg-[#e5e5e5] mt-4 mb-2"></div>
           </div>
 
           {/* 게시글 목록 */}
           <div className="flex flex-col gap-3">
             {filteredPosts.length === 0 ? (
-              <div className="flex flex-col items-center justify-center py-20 text-[#8a8175]">
+              <div className="flex flex-col items-center justify-center py-20 text-[#737373]">
                 <span className="text-4xl mb-4">📭</span>
                 <p className="text-lg font-bold mb-1">
                   {isHot ? "아직 인기 게시글이 없어요" : "아직 게시글이 없어요"}

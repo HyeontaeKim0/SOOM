@@ -25,6 +25,7 @@ export default function MyProfile({ session }: { session: Session }) {
   const displayName = getDisplayName({
     userId: session.user?.id || "",
     role: session.user?.role,
+    team: session.user?.team,
   });
 
   const { data, isPending, isError, refetch } = useNotificationsQuery();
@@ -76,7 +77,7 @@ export default function MyProfile({ session }: { session: Session }) {
             height={30}
             className="rounded-full"
           />
-          {/* <span className="hidden md:block text-sm font-semibold text-[#2A241D]">
+          {/* <span className="hidden md:block text-sm font-semibold text-[#111111]">
             {displayName}
           </span> */}
         </div>
@@ -92,7 +93,7 @@ export default function MyProfile({ session }: { session: Session }) {
         <Drawer.Content placement="right">
           <Drawer.Dialog className="flex flex-col h-full">
             <Drawer.Header>
-              <Drawer.CloseTrigger className="text-[#8C8478] hover:text-[#2A241D] transition-colors text-xl mt-3 mr-2" />
+              <Drawer.CloseTrigger className="text-[#737373] hover:text-[#111111] transition-colors text-xl mt-3 mr-2" />
               <Drawer.Heading>
                 <div className="flex items-center gap-3 mt-3">
                   <Image
@@ -103,10 +104,10 @@ export default function MyProfile({ session }: { session: Session }) {
                     className="rounded-full"
                   />
                   <div className="flex flex-col">
-                    <span className="text-base font-bold text-[#2A241D]">
+                    <span className="text-base font-bold text-[#111111]">
                       {displayName}
                     </span>
-                    <span className="text-xs text-[#8C8478]">
+                    <span className="text-xs text-[#737373]">
                       {session.user?.email}
                     </span>
                   </div>
@@ -121,7 +122,7 @@ export default function MyProfile({ session }: { session: Session }) {
                     <Button
                       variant="secondary"
                       size="sm"
-                      className="text-xs font-semibold text-[#6B6358] bg-[#F5F0EB]"
+                      className="text-xs font-semibold text-[#555555] bg-[#f5f5f5]"
                       onPress={handleMarkAllRead}
                       isDisabled={markReadMutation.isPending}
                     >
@@ -132,18 +133,18 @@ export default function MyProfile({ session }: { session: Session }) {
 
                 {isPending && notifications.length === 0 ? (
                   <div className="flex flex-1 items-center justify-center">
-                    <p className="text-sm text-center text-[#8C8478]">
+                    <p className="text-sm text-center text-[#737373]">
                       알림을 불러오는 중...
                     </p>
                   </div>
                 ) : isError ? (
-                  <div className="flex flex-1 flex-col items-center justify-center text-[#8C8478]">
+                  <div className="flex flex-1 flex-col items-center justify-center text-[#737373]">
                     <p className="text-sm font-semibold">
                       알림을 불러오지 못했어요
                     </p>
                   </div>
                 ) : notifications.length === 0 ? (
-                  <div className="flex flex-1 flex-col items-center justify-center text-[#8C8478]">
+                  <div className="flex flex-1 flex-col items-center justify-center text-[#737373]">
                     <Bell className="w-8 h-8 mb-2 opacity-40" />
                     <p className="text-sm font-semibold">새 알림이 없어요</p>
                   </div>
@@ -161,14 +162,14 @@ export default function MyProfile({ session }: { session: Session }) {
                 <Button
                   slot="close"
                   variant="secondary"
-                  className="w-full justify-start px-4 py-3 rounded-3xl text-sm font-semibold text-[#2A241D] bg-[#F5F0EB] hover:bg-[#EDE8E0]"
+                  className="w-full justify-start px-4 py-3 rounded-3xl text-sm font-semibold text-[#111111] bg-[#f5f5f5] hover:bg-[#e5e5e5]"
                   onPress={() => router.push("/profile")}
                 >
                   마이페이지
                 </Button>
               </div>
               <Button
-                className="flex-1 bg-[#2A241D] text-white"
+                className="flex-1 bg-[#111111] text-white"
                 onPress={handleSignOut}
               >
                 로그아웃

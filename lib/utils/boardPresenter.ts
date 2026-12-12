@@ -11,28 +11,41 @@ import type { BoardComment, PublicAuthor } from "@/lib/types/BoardData";
 
 type RawAuthor = { id: string; role: Role };
 
-export function toPublicAuthor(author: RawAuthor): PublicAuthor {
+export function toPublicAuthor(
+  author: RawAuthor,
+  team?: string | null,
+): PublicAuthor {
   return {
-    displayName: getDisplayName({ userId: author.id, role: author.role }),
+    displayName: getDisplayName({
+      userId: author.id,
+      role: author.role,
+      team,
+    }),
     role: author.role,
   };
 }
 
+type RawPost = {
+  authorId: string;
+  author: RawAuthor;
+  authorTeam?: string | null;
+};
+
 /** 게시글 한 건 변환: authorId·author.id 제거, displayName / isMine 추가 */
 export function presentBoardPost<
-  T extends { authorId: string; author: RawAuthor },
+  T extends RawPost,
 >(post: T, viewerId?: string) {
   // authorId는 응답에 포함되지 않도록 분리해서 버린다.
-  const { authorId, author, ...rest } = post;
+  const { authorId, author, authorTeam, ...rest } = post;
   return {
     ...rest,
-    author: toPublicAuthor(author),
+    author: toPublicAuthor(author, authorTeam),
     isMine: viewerId !== undefined && viewerId === authorId,
   };
 }
 
 export function presentBoardPosts<
-  T extends { authorId: string; author: RawAuthor },
+  T extends RawPost,
 >(posts: T[], viewerId?: string) {
   return posts.map((post) => presentBoardPost(post, viewerId));
 }
@@ -45,6 +58,7 @@ export type RawBoardComment = {
   depth: number;
   commentLikeCount?: number;
   authorId: string;
+  authorTeam?: string | null;
   author: RawAuthor;
   // 가장 깊은 단계는 { id }만 조회되므로 작성자 정보가 없는 항목이 섞일 수 있다.
   replies?: Array<RawBoardComment | { id: string }>;
@@ -76,7 +90,7 @@ export function presentBoardComments(
     depth: comment.depth,
     commentLikeCount: comment.commentLikeCount ?? 0,
     isLiked: context.likedIds.has(comment.id),
-    author: toPublicAuthor(comment.author),
+    author: toPublicAuthor(comment.author, comment.authorTeam),
     isMine:
       context.viewerId !== undefined && context.viewerId === comment.authorId,
     isPostAuthor: comment.authorId === context.postAuthorId,

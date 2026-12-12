@@ -54,7 +54,7 @@ function ReplyForm({
   };
 
   return (
-    <div className="mt-2 flex flex-col gap-2 bg-[#F5F0EB] rounded-xl border border-[#E0D9D0] p-3">
+    <div className="mt-2 flex flex-col gap-2 bg-[#f5f5f5] rounded-xl border border-[#e5e5e5] p-3">
       <textarea
         value={content}
         onChange={(e) => setContent(e.target.value)}
@@ -62,21 +62,21 @@ function ReplyForm({
         rows={2}
         maxLength={500}
         autoFocus
-        className="w-full bg-transparent text-sm text-[#2A241D] placeholder-[#C0B8B0] focus:outline-none resize-none leading-relaxed"
+        className="w-full bg-transparent text-sm text-[#111111] placeholder-[#a3a3a3] focus:outline-none resize-none leading-relaxed"
       />
       <div className="flex items-center justify-between">
-        <span className="text-xs text-[#C0B8B0]">{content.length}/500</span>
+        <span className="text-xs text-[#a3a3a3]">{content.length}/500</span>
         <div className="flex gap-2">
           <button
             onClick={onCancel}
-            className="px-3 py-1 rounded-lg text-xs font-semibold text-[#6B6358] border border-[#E0D9D0] hover:bg-white transition-colors"
+            className="px-3 py-1 rounded-lg text-xs font-semibold text-[#555555] border border-[#e5e5e5] hover:bg-white transition-colors"
           >
             취소
           </button>
           <button
             onClick={handleSubmit}
             disabled={!content.trim() || isSubmitting}
-            className="px-3 py-1 rounded-lg text-xs font-semibold bg-[#2A241D] text-white hover:bg-[#3D3530] transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+            className="px-3 py-1 rounded-lg text-xs font-semibold bg-[#111111] text-white hover:bg-[#333333] transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
           >
             {isSubmitting ? "등록 중..." : "등록"}
           </button>
@@ -168,9 +168,9 @@ function CommentItem({
 
   const indentClass =
     depth === 1
-      ? "ml-8 pl-4 border-l-2 border-[#EDE8E2]"
+      ? "ml-8 pl-4 border-l-2 border-[#e5e5e5]"
       : depth === 2
-        ? "ml-8 pl-4 border-l-2 border-[#E8E2DA]"
+        ? "ml-8 pl-4 border-l-2 border-[#e5e5e5]"
         : "";
 
   return (
@@ -183,7 +183,7 @@ function CommentItem({
           </div>
           <div className="flex flex-col justify-between">
             <div className="flex items-center gap-1.5">
-              <span className="text-xs font-semibold text-[#4A4A4A]">
+              <span className="text-xs font-semibold text-[#333333]">
                 {comment.author.displayName}
               </span>
               {isPostAuthor && (
@@ -192,11 +192,11 @@ function CommentItem({
                 </span>
               )}
             </div>
-            <p className="text-sm text-[#2A241D] leading-relaxed whitespace-pre-wrap mt-1">
+            <p className="text-sm text-[#111111] leading-relaxed whitespace-pre-wrap mt-1">
               {comment.content}
             </p>
 
-            <span className="text-xs text-[#C0B8B0] mt-1">
+            <span className="text-xs text-[#a3a3a3] mt-1">
               {formatRelativeTime(comment.createdAt)}
             </span>
             <div className="flex items-center gap-2 mt-1">
@@ -204,7 +204,7 @@ function CommentItem({
               {currentUserId && depth < 2 && (
                 <button
                   onClick={() => setShowReplyForm((v) => !v)}
-                  className="text-xs text-[#8C8478] hover:text-signature transition-colors"
+                  className="text-xs text-[#737373] hover:text-signature transition-colors"
                 >
                   {showReplyForm ? "취소" : "답글"}
                 </button>
@@ -213,7 +213,7 @@ function CommentItem({
                 <button
                   onClick={deleteModalState.open}
                   disabled={isDeleting}
-                  className="text-xs text-[#C0B8B0] hover:text-red-400 transition-colors disabled:opacity-50"
+                  className="text-xs text-[#a3a3a3] hover:text-red-400 transition-colors disabled:opacity-50"
                 >
                   삭제
                 </button>
@@ -228,7 +228,7 @@ function CommentItem({
           className={`items-center gap-1 text-xs transition-colors disabled:cursor-default ${
             isLiked
               ? "text-red-500"
-              : "text-[#8C8478] hover:text-red-400 disabled:hover:text-[#8C8478]"
+              : "text-[#737373] hover:text-red-400 disabled:hover:text-[#737373]"
           }`}
           aria-label={isLiked ? "좋아요 취소" : "좋아요"}
         >
@@ -413,52 +413,52 @@ export default function CommentSection({
   return (
     <section className="flex flex-col gap-4">
       {/* 댓글 헤더 */}
-      <div className="flex items-center gap-2 border-t border-gray-100 pt-6">
+      <div className="flex items-center gap-2 border-t border-neutral-200 pt-6">
         <svg
           width="16"
           height="16"
           viewBox="0 0 24 24"
           fill="none"
-          stroke="#6B6358"
+          stroke="#555555"
           strokeWidth="2"
         >
           <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
         </svg>
-        <span className="text-sm font-bold text-[#4A4A4A]">
+        <span className="text-sm font-bold text-[#333333]">
           댓글 <span className="text-signature font-bold">{totalCount}</span>
         </span>
       </div>
 
       {/* 루트 댓글 입력 */}
       {currentUserId ? (
-        <div className="flex flex-col gap-2 bg-[#FAFAF9] rounded-xl border border-[#E0D9D0] p-4">
+        <div className="flex flex-col gap-2 bg-[#fafafa] rounded-xl border border-[#e5e5e5] p-4">
           <textarea
             value={content}
             onChange={(e) => setContent(e.target.value)}
             placeholder="댓글을 입력해주세요..."
             rows={3}
             maxLength={500}
-            className="w-full bg-transparent text-sm text-[#2A241D] placeholder-[#C0B8B0] focus:outline-none resize-none leading-relaxed"
+            className="w-full bg-transparent text-sm text-[#111111] placeholder-[#a3a3a3] focus:outline-none resize-none leading-relaxed"
           />
           <div className="flex items-center justify-between">
-            <span className="text-xs text-[#C0B8B0]">{content.length}/500</span>
+            <span className="text-xs text-[#a3a3a3]">{content.length}/500</span>
             <button
               onClick={handleSubmitRoot}
               disabled={!content.trim() || isSubmitting}
-              className="px-5 py-1.5 rounded-lg text-sm font-semibold bg-[#2A241D] text-white hover:bg-[#3D3530] transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+              className="px-5 py-1.5 rounded-lg text-sm font-semibold bg-[#111111] text-white hover:bg-[#333333] transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
             >
               {isSubmitting ? "등록 중..." : "댓글 등록"}
             </button>
           </div>
         </div>
       ) : (
-        <div className="flex flex-col items-center gap-3 py-5 bg-[#FAFAF9] rounded-xl border border-[#E0D9D0]">
-          <p className="text-sm text-[#C0B8B0]">
+        <div className="flex flex-col items-center gap-3 py-5 bg-[#fafafa] rounded-xl border border-[#e5e5e5]">
+          <p className="text-sm text-[#a3a3a3]">
             댓글을 작성하려면 로그인이 필요합니다.
           </p>
           <button
             onClick={() => loginModalState.open()}
-            className="cursor-pointer px-5 py-1.5 rounded-lg text-sm font-semibold bg-[#2A241D] text-white hover:bg-[#3D3530] transition-colors"
+            className="cursor-pointer px-5 py-1.5 rounded-lg text-sm font-semibold bg-[#111111] text-white hover:bg-[#333333] transition-colors"
           >
             시작하기
           </button>
@@ -468,11 +468,11 @@ export default function CommentSection({
 
       {/* 댓글 목록 */}
       {comments.length === 0 ? (
-        <div className="text-center py-8 text-sm text-[#C0B8B0]">
+        <div className="text-center py-8 text-sm text-[#a3a3a3]">
           첫 번째 댓글을 남겨보세요 :)
         </div>
       ) : (
-        <ul className="flex flex-col divide-y divide-gray-50">
+        <ul className="flex flex-col divide-y divide-neutral-200">
           {comments.map((comment) => (
             <CommentItem
               key={comment.id}

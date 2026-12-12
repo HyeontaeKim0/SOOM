@@ -19,16 +19,25 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
   // User / Account 등은 여전히 PostgreSQL에 저장됩니다.
   session: { strategy: "jwt", maxAge: 30 * 24 * 60 * 60 },
   callbacks: {
-    jwt({ token, user }) {
+    async jwt({ token, user }) {
       if (user) {
         if (user.id) token.id = user.id;
         token.role = user.role;
+      }
+      // 응원팀은 바뀔 수 있으므로 토큰에 굳히지 않고 매번 DB 값을 읽는다.
+      if (token.id) {
+        const row = await prisma.user.findUnique({
+          where: { id: token.id },
+          select: { team: true },
+        });
+        token.team = row?.team ?? null;
       }
       return token;
     },
     session({ session, token }) {
       if (token.id) session.user.id = token.id;
       if (token.role) session.user.role = token.role;
+      session.user.team = token.team ?? null;
       return session;
     },
   },
