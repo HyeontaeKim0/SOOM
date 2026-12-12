@@ -1,29 +1,16 @@
 import type { MetadataRoute } from "next";
 
-import { prisma } from "@/lib/prisma";
 import { getSiteUrl } from "@/lib/utils/siteUrl";
 
-// 1시간마다 DB를 다시 조회해 sitemap을 갱신 (재배포 없이 새 글 자동 반영)
-export const revalidate = 3600;
-
-export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+// 커뮤니티(게시판·인기글)는 로그인해야 볼 수 있으므로 sitemap에 넣지 않는다.
+export default function sitemap(): MetadataRoute.Sitemap {
   const base = getSiteUrl();
 
-  const posts = await prisma.boardPost.findMany({
-    select: { id: true, updatedAt: true },
-    orderBy: { createdAt: "desc" },
-  });
-
-  const staticRoutes: MetadataRoute.Sitemap = [
+  return [
     {
-      url: `${base}/board`,
-      changeFrequency: "hourly",
+      url: `${base}/home`,
+      changeFrequency: "daily",
       priority: 1,
-    },
-    {
-      url: `${base}/hot`,
-      changeFrequency: "hourly",
-      priority: 0.8,
     },
     {
       url: `${base}/meeting`,
@@ -31,13 +18,4 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.7,
     },
   ];
-
-  const postRoutes: MetadataRoute.Sitemap = posts.map((post) => ({
-    url: `${base}/board/${post.id}`,
-    lastModified: post.updatedAt,
-    changeFrequency: "weekly",
-    priority: 0.6,
-  }));
-
-  return [...staticRoutes, ...postRoutes];
 }

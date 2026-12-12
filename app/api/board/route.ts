@@ -13,6 +13,14 @@ export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);
   const category = searchParams.get("category") ?? undefined;
 
+  const session = await auth();
+  if (!session?.user?.id) {
+    return NextResponse.json(
+      { error: "로그인이 필요합니다." },
+      { status: 401 },
+    );
+  }
+
   try {
     const posts = await getBoardPosts(category);
     return NextResponse.json(presentBoardPosts(posts));

@@ -1,7 +1,7 @@
 "use client";
 import { useCallback } from "react";
 import { useRouter, usePathname, useSearchParams } from "next/navigation";
-import { BOARD_CATEGORY_LABELS } from "@/lib/utils/BoardCategories";
+import { BOARD_FILTER_LABELS } from "@/lib/utils/BoardCategories";
 
 export default function BoardSideFilters({
   categories,
@@ -61,7 +61,7 @@ export default function BoardSideFilters({
                   : "bg-white text-[#6B6358] border-[#E0D9D0]"
               }`}
             >
-              {BOARD_CATEGORY_LABELS[category] ?? category}
+              {BOARD_FILTER_LABELS[category] ?? category}
               <span className="ml-1 opacity-60">{count}</span>
             </button>
           );
@@ -95,7 +95,7 @@ export default function BoardSideFilters({
               ) : (
                 <>
                   <div className="text-sm font-bold text-[#4A4A4A]">
-                    {BOARD_CATEGORY_LABELS[category] ?? category}
+                    {BOARD_FILTER_LABELS[category] ?? category}
                   </div>
                   <div className="text-sm text-[#4A4A4A]">{count}</div>
                 </>

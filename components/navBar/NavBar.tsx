@@ -7,6 +7,7 @@ import { useSession } from "next-auth/react";
 import MyProfile from "./component/myProfile/MyProfile";
 import SearchInput from "./component/searchInput/SearchInput";
 import SSOModal, { useOverlayState } from "@/components/auth/SSOModal";
+import { navItems } from "./navItems";
 
 import Logo from "@/assets/logo/BetaLogo.png";
 import Image from "next/image";
@@ -21,9 +22,34 @@ export default function NavBar() {
       <div className="flex items-center px-5   bg-white border-b border-[#F0EBE4] sticky top-0 z-40">
         <div className="flex items-center justify-between w-full mt-3">
           <div className="flex items-center gap-4 md:gap-6">
-            <Link href="/board" className="">
+            <Link href="/home" className="">
               <Image src={Logo} alt="logo" width={80} />
             </Link>
+            <nav className="hidden md:flex items-center gap-5">
+              {navItems.map((item) => {
+                const isActive =
+                  pathname === item.href ||
+                  pathname.startsWith(item.href + "/");
+                const className = `text-sm font-semibold cursor-pointer ${
+                  isActive ? "text-signature" : "text-[#8C8478]"
+                }`;
+
+                return item.requiresAuth && !session ? (
+                  <button
+                    key={item.href}
+                    type="button"
+                    onClick={loginModalState.open}
+                    className={className}
+                  >
+                    {item.label}
+                  </button>
+                ) : (
+                  <Link key={item.href} href={item.href} className={className}>
+                    {item.label}
+                  </Link>
+                );
+              })}
+            </nav>
           </div>
 
           <div className="flex items-center gap-1">

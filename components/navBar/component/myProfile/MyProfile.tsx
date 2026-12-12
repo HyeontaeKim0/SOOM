@@ -45,7 +45,7 @@ export default function MyProfile({ session }: { session: Session }) {
 
   const handleSignOut = () => {
     drawerState.close();
-    void signOut({ callbackUrl: "/board" });
+    void signOut({ callbackUrl: "/home" });
   };
 
   const handleNotificationClick = async (notification: NotificationItem) => {

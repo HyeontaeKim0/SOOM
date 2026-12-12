@@ -1,15 +1,20 @@
 import { Suspense } from "react";
 import Link from "next/link";
-import { BOARD_CATEGORY_LABELS } from "@/lib/utils/BoardCategories";
+import {
+  BOARD_FILTER_LABELS,
+  HOT_FILTER,
+} from "@/lib/utils/BoardCategories";
 import BoardGreeting from "@/components/board/BoardGreeting";
 import CreatePostButton from "@/components/board/createPost/Button";
 import BoardSideFilters from "@/components/board/sideFilters/SideFilters";
 import BoardCard from "@/components/board/boardCard/BoardCard";
-import { getBoardPosts } from "@/lib/services/boardService";
+import {
+  getBoardPosts,
+  getHotBoardPosts,
+} from "@/lib/services/boardService";
 import { presentBoardPosts } from "@/lib/utils/boardPresenter";
 import type { Metadata } from "next";
-
-export const revalidate = 30;
+import { requireUser } from "@/lib/auth/requireUser";
 
 export const metadata: Metadata = {
   title: "게시판",
@@ -25,12 +30,21 @@ export default async function BoardPage({
 }: {
   searchParams: Promise<{ category?: string }>;
 }) {
+  await requireUser();
   const { category } = await searchParams;
 
-  const allPosts = presentBoardPosts(await getBoardPosts());
-  const filteredPosts = category
-    ? allPosts.filter((p) => p.category === category)
-    : allPosts;
+  const [rawPosts, rawHotPosts] = await Promise.all([
+    getBoardPosts(),
+    getHotBoardPosts(),
+  ]);
+  const allPosts = presentBoardPosts(rawPosts);
+  const hotPosts = presentBoardPosts(rawHotPosts);
+  const isHot = category === HOT_FILTER;
+  const filteredPosts = isHot
+    ? hotPosts
+    : category
+      ? allPosts.filter((p) => p.category === category)
+      : allPosts;
 
   const categories = allPosts.reduce(
     (acc, p) => {
@@ -39,6 +53,8 @@ export default async function BoardPage({
     },
     {} as Record<string, number>,
   );
+  // 인기 필터는 항상 맨 앞에 보인다.
+  const filterCounts = { [HOT_FILTER]: hotPosts.length, ...categories };
 
   const tagCounts = allPosts
     .flatMap((p) => p.tags)
@@ -64,7 +80,7 @@ export default async function BoardPage({
           <CreatePostButton />
           <Suspense>
             <BoardSideFilters
-              categories={categories}
+              categories={filterCounts}
               popularTags={popularTags}
             />
           </Suspense>
@@ -77,7 +93,7 @@ export default async function BoardPage({
             <div className="flex-1 overflow-hidden">
               <Suspense>
                 <BoardSideFilters
-                  categories={categories}
+                  categories={filterCounts}
                   popularTags={popularTags}
                   mobileMode
                 />
@@ -93,7 +109,7 @@ export default async function BoardPage({
             <div className="flex items-center gap-2">
               <h1 className="text-xl md:text-2xl text-text-signature font-bold mt-1">
                 {category
-                  ? (BOARD_CATEGORY_LABELS[category] ?? category)
+                  ? (BOARD_FILTER_LABELS[category] ?? category)
                   : "전체 게시판"}
               </h1>
               <span className="text-sm text-text-signature mt-1">
@@ -111,13 +127,27 @@ export default async function BoardPage({
             {filteredPosts.length === 0 ? (
               <div className="flex flex-col items-center justify-center py-20 text-[#8a8175]">
                 <span className="text-4xl mb-4">📭</span>
-                <p className="text-lg font-bold mb-1">아직 게시글이 없어요</p>
-                <p className="text-sm">첫 번째 글을 작성해보세요!</p>
+                <p className="text-lg font-bold mb-1">
+                  {isHot ? "아직 인기 게시글이 없어요" : "아직 게시글이 없어요"}
+                </p>
+                <p className="text-sm">
+                  {isHot
+                    ? "게시판에서 글을 읽어보면 순위가 올라가요!"
+                    : "첫 번째 글을 작성해보세요!"}
+                </p>
               </div>
             ) : (
               filteredPosts.map((post) => (
                 <Link key={post.id} href={`/board/${post.id}`}>
-                  <BoardCard post={post} />
+                  <BoardCard
+                    post={post}
+                    // 인기 목록은 누적이 아니라 오늘 조회수를 보여준다.
+                    displayViewCount={
+                      "todayViewCount" in post
+                        ? (post.todayViewCount as number)
+                        : undefined
+                    }
+                  />
                 </Link>
               ))
             )}

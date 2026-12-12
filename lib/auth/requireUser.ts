@@ -10,7 +10,7 @@ export async function requireUser(): Promise<
   const userId = session?.user?.id;
 
   if (!userId) {
-    redirect("/board");
+    redirect("/home");
   }
 
   return {

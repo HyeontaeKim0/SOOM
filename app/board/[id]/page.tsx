@@ -14,12 +14,14 @@ import CommentSection from "@/components/board/boardDetail/CommentSection";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
+import { requireUser } from "@/lib/auth/requireUser";
 
 export async function generateMetadata({
   params,
 }: {
   params: Promise<{ id: string }>;
 }): Promise<Metadata> {
+  await requireUser();
   const { id } = await params;
   const post = await getBoardPostById(id);
 
@@ -48,6 +50,7 @@ export default async function BoardDetailPage({
 }: {
   params: Promise<{ id: string }>;
 }) {
+  await requireUser();
   const { id } = await params;
   const [post, session] = await Promise.all([getBoardPostById(id), auth()]);
 
