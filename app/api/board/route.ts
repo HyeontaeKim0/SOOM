@@ -58,7 +58,8 @@ export async function POST(request: Request) {
       normalizeBoardPostBody(body),
       session.user.id,
     );
-    return NextResponse.json(post, { status: 201 });
+    // 생성 결과에는 authorId가 들어 있으므로 그대로 내려보내지 않는다. 화면에는 id만 필요하다.
+    return NextResponse.json({ id: post.id }, { status: 201 });
   } catch {
     return NextResponse.json(
       { error: "게시글 작성에 실패했습니다." },

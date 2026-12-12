@@ -421,23 +421,27 @@ export async function getBoardPostAuthorId(
   return post?.authorId ?? null;
 }
 
+export async function getBoardCommentParent(commentId: string) {
+  return prisma.boardComment.findUnique({
+    where: { id: commentId },
+    select: { postId: true, depth: true },
+  });
+}
+
+/** 부모 댓글의 존재·소속·depth 검증은 호출하는 쪽에서 끝낸 뒤 부른다. */
 export async function createBoardComment({
   postId,
   authorId,
   content,
   parentId,
+  depth,
 }: {
   postId: string;
   authorId: string;
   content: string;
   parentId?: string;
+  depth: number;
 }) {
-  const depth = parentId
-    ? await prisma.boardComment
-        .findUnique({ where: { id: parentId }, select: { depth: true } })
-        .then((p) => (p ? p.depth + 1 : 0))
-    : 0;
-
   return prisma.boardComment.create({
     data: { postId, authorId, content, parentId: parentId ?? null, depth },
     include: {

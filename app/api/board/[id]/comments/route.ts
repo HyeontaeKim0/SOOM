@@ -2,10 +2,15 @@ import { NextResponse } from "next/server";
 import { auth } from "@/auth";
 import {
   createBoardComment,
+  getBoardCommentParent,
   getBoardPostAuthorId,
 } from "@/lib/services/boardService";
 import { presentBoardComments } from "@/lib/utils/boardPresenter";
 import { createCommentNotifications } from "@/lib/services/notificationService";
+import {
+  MAX_COMMENT_DEPTH,
+  validateBoardCommentBody,
+} from "@/lib/validation/boardComment";
 
 // POST /api/board/[id]/comments
 export async function POST(
@@ -21,30 +26,47 @@ export async function POST(
   const { id: postId } = await params;
 
   try {
-    const body = (await request.json()) as {
-      content: string;
-      parentId?: string;
-    };
+    const body: unknown = await request.json().catch(() => null);
 
-    if (!body.content?.trim()) {
+    const result = validateBoardCommentBody(body);
+    if ("error" in result) {
+      return NextResponse.json({ error: result.error }, { status: 400 });
+    }
+    const { content, parentId } = result;
+
+    const postAuthorId = await getBoardPostAuthorId(postId);
+    if (!postAuthorId) {
       return NextResponse.json(
-        { error: "댓글 내용을 입력해주세요." },
-        { status: 400 },
+        { error: "게시글을 찾을 수 없습니다." },
+        { status: 404 },
       );
     }
 
-    if (body.content.length > 500) {
-      return NextResponse.json(
-        { error: "댓글은 500자 이내로 입력해주세요." },
-        { status: 400 },
-      );
+    let depth = 0;
+    if (parentId) {
+      const parent = await getBoardCommentParent(parentId);
+      // 다른 글의 댓글은 없는 것으로 취급한다.
+      if (!parent || parent.postId !== postId) {
+        return NextResponse.json(
+          { error: "답글을 달 댓글을 찾을 수 없습니다." },
+          { status: 404 },
+        );
+      }
+      if (parent.depth >= MAX_COMMENT_DEPTH) {
+        return NextResponse.json(
+          { error: "더 이상 답글을 달 수 없습니다." },
+          { status: 400 },
+        );
+      }
+      depth = parent.depth + 1;
     }
 
     const comment = await createBoardComment({
       postId,
       authorId: session.user.id,
-      content: body.content.trim(),
-      parentId: body.parentId,
+      content,
+      parentId,
+      depth,
     });
 
     try {
@@ -52,16 +74,15 @@ export async function POST(
         postId,
         commentId: comment.id,
         authorId: session.user.id,
-        parentId: body.parentId,
+        parentId,
       });
     } catch (notificationError) {
       console.error("댓글 알림 생성 실패:", notificationError);
     }
 
-    const postAuthorId = await getBoardPostAuthorId(postId);
     const [presented] = presentBoardComments([comment], {
       viewerId: session.user.id,
-      postAuthorId: postAuthorId ?? "",
+      postAuthorId,
       likedIds: new Set<string>(),
     });
 

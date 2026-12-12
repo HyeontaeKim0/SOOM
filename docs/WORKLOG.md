@@ -7,6 +7,17 @@
 
 ---
 
+## 2026-12-12 · 게시판: 글 작성 응답의 authorId 노출, 댓글 검증 누락 수정
+
+- **왜**: 코드 리뷰에서 (1) 글 작성 응답에 `authorId`가 그대로 나가고 (2) 댓글 작성이 `parentId`·`postId`를 확인하지 않는 것이 발견됐다. 다른 글의 댓글을 부모로 지정할 수 있었고, depth 제한이 서버에 없어 깊은 답글은 화면에서 사라졌다.
+- **무엇을** (커밋 전)
+  - `POST /api/board`: 응답을 `{ id }`로 축소(화면은 id만 사용)
+  - `POST /api/board/[id]/comments`: 없는 글·부모 댓글, 다른 글의 부모는 404. 최대 depth(2) 초과, 잘못된 JSON·타입은 400
+  - 검증 로직은 `lib/validation/boardComment.ts`로 분리, `createBoardComment`는 검증된 `depth`를 받음
+  - 라우트 테스트 `tests/api/boardRoutes.test.ts` 추가(인증·서비스는 모킹)
+- **검증**: `npm test` 56개 통과 / `npm run typecheck` 통과 / `npm run lint` 에러 0(경고 13). DB가 꺼져 있어 실제 DB·화면에서는 확인하지 못했다.
+- **남은 일 / 메모**: 리뷰의 중간 항목(익명 이름 정책, 레이트 리밋, 업로드 오류 처리, `proxy.ts` 전환 등)은 남아 있다.
+
 ## 2026-11-18 · CI 수정: typecheck가 깨끗한 checkout에서 실패
 
 - **왜**: push 후 GitHub Actions가 실패했다. 로컬에서는 통과했는데, `next-env.d.ts`(PNG 등 이미지 import 타입 선언)가 gitignore라 깨끗하게 checkout한 CI에는 없어 `Cannot find module '*.png'` 타입 에러가 났다. 로컬에는 `next dev`가 만들어 둔 파일이 있어 가려져 있었다.
