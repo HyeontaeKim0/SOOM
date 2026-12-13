@@ -7,7 +7,7 @@ import { signIn } from "next-auth/react";
 import Image from "next/image";
 import { isInAppBrowser } from "@/lib/utils/inAppBrowser";
 
-import Logo from "@/assets/logo/BetaLogo.png";
+import Logo from "@/assets/logo/SundayPpatta.png";
 
 export { useOverlayState };
 export type { UseOverlayStateReturn };
@@ -34,23 +34,23 @@ export default function SSOModal({ state }: SSOModalProps) {
     <Modal state={state}>
       <Modal.Backdrop isDismissable>
         <Modal.Container placement="center" size="sm">
-          <Modal.Dialog className="bg-[#FBF7F3] rounded-2xl p-8">
+          <Modal.Dialog className="bg-[#ffffff] rounded-2xl p-8">
             <Modal.Header className="flex justify-end">
-              <Modal.CloseTrigger className="text-[#8C8478] hover:text-[#2A241D] transition-colors text-xl" />
+              <Modal.CloseTrigger className="text-[#737373] hover:text-[#111111] transition-colors text-xl" />
             </Modal.Header>
 
             <Modal.Body className="flex flex-col items-center gap-6 pb-4">
-              <Image src={Logo} alt="logo" width={150} />
+              <Image src={Logo} alt="SUNDAY PPATTA" width={180} />
 
               <div className="flex flex-col items-center gap-1 text-center">
-                <Modal.Heading className="text-lg font-bold text-[#2A241D]">
+                <Modal.Heading className="text-lg font-bold text-[#111111]">
                   로그인이 필요해요
                 </Modal.Heading>
-                <p className="text-sm text-[#8C8478]">
-                  숨(SOOM)을 이용하려면 먼저 로그인해 주세요.
+                <p className="text-sm text-[#737373]">
+                  SUNDAY PPATTA를 이용하려면 먼저 로그인해 주세요.
                 </p>
                 {inAppBrowser && (
-                  <p className="mt-2 text-xs leading-relaxed text-[#8C8478]">
+                  <p className="mt-2 text-xs leading-relaxed text-[#737373]">
                     어플 내부 브라우저에서는 Google 로그인이 차단될 수 있어요.
                     외부 브라우저에서 열어주세요.
                   </p>
@@ -60,7 +60,7 @@ export default function SSOModal({ state }: SSOModalProps) {
               <button
                 type="button"
                 onClick={handleGoogleSignIn}
-                className="flex items-center gap-2 w-full justify-center rounded-full bg-[#2A241D] px-6 py-3 text-sm font-semibold text-white hover:bg-[#3D3530] transition-colors cursor-pointer"
+                className="flex items-center gap-2 w-full justify-center rounded-sm bg-[#111111] px-6 py-3 text-sm font-semibold text-white hover:bg-[#333333] transition-colors cursor-pointer"
               >
                 <svg viewBox="0 0 24 24" className="h-5 w-5 shrink-0">
                   <path

@@ -61,7 +61,7 @@ export function RoleToggleButton({
     <button
       onClick={handleToggle}
       disabled={isPending}
-      className="rounded px-2 py-1 text-xs text-gray-400 hover:bg-gray-100 hover:text-gray-600 transition-colors disabled:opacity-40"
+      className="rounded px-2 py-1 text-xs text-neutral-400 hover:bg-neutral-100 hover:text-neutral-600 transition-colors disabled:opacity-40"
     >
       {isPending ? "..." : isAdmin ? "강등" : "승격"}
     </button>

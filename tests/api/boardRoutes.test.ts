@@ -10,7 +10,7 @@ import {
 import { createCommentNotifications } from "@/lib/services/notificationService";
 
 vi.mock("@/auth", () => ({
-  auth: vi.fn(async () => ({ user: { id: "viewer-id", role: "USER" } })),
+  auth: vi.fn(async () => ({ user: { id: "viewer-id", role: "USER", team: "samsung" } })),
 }));
 vi.mock("@/lib/services/boardService", () => ({
   getBoardPosts: vi.fn(),
@@ -48,6 +48,7 @@ beforeEach(() => {
     commentLikeCount: 0,
     postId: "post1",
     authorId: "viewer-id",
+    authorTeam: "samsung",
     author: { id: "viewer-id", role: "USER" },
     replies: [],
   });
@@ -128,6 +129,7 @@ describe("POST /api/board/[id]/comments", () => {
     expect(createBoardComment).toHaveBeenCalledWith({
       postId: "post1",
       authorId: "viewer-id",
+      authorTeam: "samsung",
       content: "내용",
       parentId: "c0",
       depth: 2,

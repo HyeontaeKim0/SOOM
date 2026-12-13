@@ -1,10 +1,10 @@
-import { requireUser } from "@/lib/auth/requireUser";
+import { requireTeamUser } from "@/lib/auth/requireTeamUser";
 
 export default async function BoardCreateLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  await requireUser();
+  await requireTeamUser();
   return children;
 }

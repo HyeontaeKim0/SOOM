@@ -113,12 +113,12 @@ export default function Step2({ data, onChange }: Step2Props) {
       {/* Step Header */}
       <div className="mb-2">
         <span className="text-xs font-bold text-signature">STEP 2 / 4</span>
-        <span className="text-xs text-[#8a8175]"> · 일정·장소</span>
+        <span className="text-xs text-[#737373]"> · 일정·장소</span>
       </div>
-      <h1 className="text-[26px] font-bold text-[#2A241D] leading-tight">
+      <h1 className="text-[26px] font-bold text-[#111111] leading-tight">
         언제, 어디서 만날까요?
       </h1>
-      <p className="text-[13px] text-[#8a8175] mt-1 mb-6">
+      <p className="text-[13px] text-[#737373] mt-1 mb-6">
         날짜와 시간, 만날 장소를 정해주세요
       </p>
 
@@ -127,8 +127,8 @@ export default function Step2({ data, onChange }: Step2Props) {
         {[0, 1, 2, 3].map((step) => (
           <div
             key={step}
-            className={`h-[3px] flex-1 rounded-full ${
-              step <= 1 ? "bg-signature" : "bg-[#E5DDD3]"
+            className={`h-[3px] flex-1 rounded-sm ${
+              step <= 1 ? "bg-signature" : "bg-[#e5e5e5]"
             }`}
           />
         ))}
@@ -136,28 +136,28 @@ export default function Step2({ data, onChange }: Step2Props) {
 
       {/* Date & Time */}
       <section className="mb-8">
-        <label className="text-sm font-bold text-[#2A241D] mb-3 block">
+        <label className="text-sm font-bold text-[#111111] mb-3 block">
           날짜 <span className="text-signature">*</span>
         </label>
 
         <div className="flex gap-6 flex-col md:flex-row">
           {/* Calendar */}
-          <div className="border border-[#E8E0D6] rounded-xl bg-white p-4 flex-1">
+          <div className="border border-[#e5e5e5] rounded-xl bg-white p-4 flex-1">
             <div className="flex items-center justify-between mb-4">
               <button
                 type="button"
                 onClick={prevMonth}
-                className="text-[#5C5246] hover:text-[#2A241D] p-1 cursor-pointer"
+                className="text-[#444444] hover:text-[#111111] p-1 cursor-pointer"
               >
                 ←
               </button>
-              <span className="text-sm font-bold text-[#2A241D]">
+              <span className="text-sm font-bold text-[#111111]">
                 {calYear}년 {calMonth + 1}월
               </span>
               <button
                 type="button"
                 onClick={nextMonth}
-                className="text-[#5C5246] hover:text-[#2A241D] p-1 cursor-pointer"
+                className="text-[#444444] hover:text-[#111111] p-1 cursor-pointer"
               >
                 →
               </button>
@@ -169,10 +169,10 @@ export default function Step2({ data, onChange }: Step2Props) {
                   key={label}
                   className={`text-xs font-medium pb-2 ${
                     i === 0
-                      ? "text-[#C06E25]"
+                      ? "text-[#333333]"
                       : i === 6
-                        ? "text-[#4A7EBF]"
-                        : "text-[#8a8175]"
+                        ? "text-[#333333]"
+                        : "text-[#737373]"
                   }`}
                 >
                   {label}
@@ -193,16 +193,16 @@ export default function Step2({ data, onChange }: Step2Props) {
                     key={day}
                     type="button"
                     onClick={() => selectDate(day)}
-                    className={`relative w-9 h-9 mx-auto flex items-center justify-center text-sm rounded-full transition-colors cursor-pointer ${
+                    className={`relative w-9 h-9 mx-auto flex items-center justify-center text-sm rounded-sm transition-colors cursor-pointer ${
                       selected
                         ? "bg-signature text-white font-bold"
                         : todayMark
-                          ? "font-bold text-[#2A241D]"
+                          ? "font-bold text-[#111111]"
                           : dayOfWeek === 0
-                            ? "text-[#C06E25]"
+                            ? "text-[#333333]"
                             : dayOfWeek === 6
-                              ? "text-[#4A7EBF]"
-                              : "text-[#2A241D] hover:bg-[#F4EFE6]"
+                              ? "text-[#333333]"
+                              : "text-[#111111] hover:bg-[#f5f5f5]"
                     }`}
                   >
                     {day}
@@ -218,7 +218,7 @@ export default function Step2({ data, onChange }: Step2Props) {
           {/* Time & Duration */}
           <div className="flex-1 flex flex-col gap-6">
             <div>
-              <label className="text-sm font-bold text-[#2A241D] mb-3 block">
+              <label className="text-sm font-bold text-[#111111] mb-3 block">
                 시간
               </label>
               <div className="grid grid-cols-4 gap-2">
@@ -232,7 +232,7 @@ export default function Step2({ data, onChange }: Step2Props) {
                       className={`py-2.5 rounded-xl text-sm font-medium border transition-colors cursor-pointer ${
                         selected
                           ? "bg-signature text-white border-signature"
-                          : "bg-white text-[#5C5246] border-[#E8E0D6] hover:border-[#C8B89E]"
+                          : "bg-white text-[#444444] border-[#e5e5e5] hover:border-[#a3a3a3]"
                       }`}
                     >
                       {time}
@@ -243,13 +243,13 @@ export default function Step2({ data, onChange }: Step2Props) {
             </div>
 
             <div>
-              <label className="text-sm font-bold text-[#2A241D] mb-3 block">
+              <label className="text-sm font-bold text-[#111111] mb-3 block">
                 소요 시간
               </label>
               <select
                 value={data.duration}
                 onChange={(e) => onChange({ duration: e.target.value })}
-                className="w-full px-4 py-3 rounded-xl border border-[#E8E0D6] bg-white text-sm text-[#2A241D] focus:outline-none focus:border-signature transition-colors cursor-pointer appearance-none bg-[url('data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2212%22%20height%3D%2212%22%20viewBox%3D%220%200%2012%2012%22%3E%3Cpath%20fill%3D%22%235C5246%22%20d%3D%22M2%204l4%204%204-4%22%2F%3E%3C%2Fsvg%3E')] bg-no-repeat bg-position-[right_16px_center]"
+                className="w-full px-4 py-3 rounded-xl border border-[#e5e5e5] bg-white text-sm text-[#111111] focus:outline-none focus:border-signature transition-colors cursor-pointer appearance-none bg-[url('data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2212%22%20height%3D%2212%22%20viewBox%3D%220%200%2012%2012%22%3E%3Cpath%20fill%3D%22%235C5246%22%20d%3D%22M2%204l4%204%204-4%22%2F%3E%3C%2Fsvg%3E')] bg-no-repeat bg-position-[right_16px_center]"
               >
                 {DURATION_OPTIONS.map((opt) => (
                   <option key={opt} value={opt}>
@@ -265,23 +265,23 @@ export default function Step2({ data, onChange }: Step2Props) {
       {/* Location */}
       <section className="mb-8">
         <div className="flex items-center justify-between mb-3">
-          <label className="text-sm font-bold text-[#2A241D]">
+          <label className="text-sm font-bold text-[#111111]">
             장소 <span className="text-signature">*</span>
           </label>
           <label className="flex items-center gap-2 cursor-pointer">
             <div
-              className={`relative w-10 h-5 rounded-full transition-colors ${
-                data.isOnline ? "bg-signature" : "bg-[#D5CFC5]"
+              className={`relative w-10 h-5 rounded-sm transition-colors ${
+                data.isOnline ? "bg-signature" : "bg-[#d4d4d4]"
               }`}
               onClick={() => onChange({ isOnline: !data.isOnline })}
             >
               <div
-                className={`absolute top-0.5 w-4 h-4 rounded-full bg-white shadow transition-transform ${
+                className={`absolute top-0.5 w-4 h-4 rounded-sm bg-white shadow transition-transform ${
                   data.isOnline ? "translate-x-5" : "translate-x-0.5"
                 }`}
               />
             </div>
-            <span className="text-sm text-[#5C5246]">온라인 모임</span>
+            <span className="text-sm text-[#444444]">온라인 모임</span>
           </label>
         </div>
 
@@ -291,7 +291,7 @@ export default function Step2({ data, onChange }: Step2Props) {
               <select
                 value={region}
                 onChange={(e) => setRegion(e.target.value)}
-                className="px-4 py-3 rounded-xl border border-[#E8E0D6] bg-white text-sm text-[#2A241D] focus:outline-none focus:border-signature transition-colors cursor-pointer appearance-none bg-[url('data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2212%22%20height%3D%2212%22%20viewBox%3D%220%200%2012%2012%22%3E%3Cpath%20fill%3D%22%235C5246%22%20d%3D%22M2%204l4%204%204-4%22%2F%3E%3C%2Fsvg%3E')] bg-no-repeat bg-position-[right_16px_center] pr-10 min-w-[140px]"
+                className="px-4 py-3 rounded-xl border border-[#e5e5e5] bg-white text-sm text-[#111111] focus:outline-none focus:border-signature transition-colors cursor-pointer appearance-none bg-[url('data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2212%22%20height%3D%2212%22%20viewBox%3D%220%200%2012%2012%22%3E%3Cpath%20fill%3D%22%235C5246%22%20d%3D%22M2%204l4%204%204-4%22%2F%3E%3C%2Fsvg%3E')] bg-no-repeat bg-position-[right_16px_center] pr-10 min-w-[140px]"
               >
                 {REGIONS.map((r) => (
                   <option key={r} value={r}>
@@ -309,20 +309,20 @@ export default function Step2({ data, onChange }: Step2Props) {
                     onChange({ location: e.target.value });
                   }}
                   placeholder="장소명을 검색해주세요 (예: 북한산 우이동 분소)"
-                  className="flex-1 px-4 py-3 rounded-xl border border-[#E8E0D6] bg-white text-sm text-[#2A241D] placeholder:text-[#B8AD9E] focus:outline-none focus:border-signature transition-colors"
+                  className="flex-1 px-4 py-3 rounded-xl border border-[#e5e5e5] bg-white text-sm text-[#111111] placeholder:text-[#a3a3a3] focus:outline-none focus:border-signature transition-colors"
                 />
                 <button
                   type="button"
-                  className="px-4 py-3 bg-[#2A241D] text-white text-sm font-medium rounded-xl hover:bg-[#1A170F] transition-colors cursor-pointer shrink-0"
+                  className="px-4 py-3 bg-[#111111] text-white text-sm font-medium rounded-xl hover:bg-[#000000] transition-colors cursor-pointer shrink-0"
                 >
                   지도 검색
                 </button>
               </div>
             </div>
 
-            <div className="flex items-center gap-2 px-4 py-3 bg-[#F4EFE6] rounded-xl">
-              <span className="text-[#8a8175] text-sm">ⓘ</span>
-              <span className="text-xs text-[#8a8175]">
+            <div className="flex items-center gap-2 px-4 py-3 bg-[#f5f5f5] rounded-xl">
+              <span className="text-[#737373] text-sm">ⓘ</span>
+              <span className="text-xs text-[#737373]">
                 상세 주소는 모임 시작 24시간 전 참가자에게만 공개돼요.
               </span>
             </div>
@@ -336,7 +336,7 @@ export default function Step2({ data, onChange }: Step2Props) {
               value={data.location}
               onChange={(e) => onChange({ location: e.target.value })}
               placeholder="온라인 모임 링크를 입력해주세요 (예: Zoom, Google Meet)"
-              className="w-full px-4 py-3 rounded-xl border border-[#E8E0D6] bg-white text-sm text-[#2A241D] placeholder:text-[#B8AD9E] focus:outline-none focus:border-signature transition-colors"
+              className="w-full px-4 py-3 rounded-xl border border-[#e5e5e5] bg-white text-sm text-[#111111] placeholder:text-[#a3a3a3] focus:outline-none focus:border-signature transition-colors"
             />
           </div>
         )}

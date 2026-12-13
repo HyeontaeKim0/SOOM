@@ -93,12 +93,12 @@ export default function Step3({ data, onChange }: Step3Props) {
       {/* Step Header */}
       <div className="mb-2">
         <span className="text-xs font-bold text-signature">STEP 3 / 4</span>
-        <span className="text-xs text-[#8a8175]"> · 참여 조건</span>
+        <span className="text-xs text-[#737373]"> · 참여 조건</span>
       </div>
-      <h1 className="text-[26px] font-bold text-[#2A241D] leading-tight">
+      <h1 className="text-[26px] font-bold text-[#111111] leading-tight">
         누구와 함께 하고 싶어요?
       </h1>
-      <p className="text-[13px] text-[#8a8175] mt-1 mb-6">
+      <p className="text-[13px] text-[#737373] mt-1 mb-6">
         정원, 참가비, 환영 대상을 알려주세요
       </p>
 
@@ -107,8 +107,8 @@ export default function Step3({ data, onChange }: Step3Props) {
         {[0, 1, 2, 3].map((step) => (
           <div
             key={step}
-            className={`h-[3px] flex-1 rounded-full ${
-              step <= 2 ? "bg-signature" : "bg-[#E5DDD3]"
+            className={`h-[3px] flex-1 rounded-sm ${
+              step <= 2 ? "bg-signature" : "bg-[#e5e5e5]"
             }`}
           />
         ))}
@@ -116,31 +116,31 @@ export default function Step3({ data, onChange }: Step3Props) {
 
       {/* Capacity */}
       <section className="mb-8">
-        <label className="text-sm font-bold text-[#2A241D] mb-3 block">
+        <label className="text-sm font-bold text-[#111111] mb-3 block">
           정원 <span className="text-signature">*</span>
         </label>
 
-        <div className="flex items-center justify-between border border-[#E8E0D6] rounded-xl bg-white px-5 py-6 mb-3">
+        <div className="flex items-center justify-between border border-[#e5e5e5] rounded-xl bg-white px-5 py-6 mb-3">
           <button
             type="button"
             onClick={() => adjustCapacity(-1)}
-            className="w-10 h-10 flex items-center justify-center rounded-full border border-[#E8E0D6] text-xl text-[#5C5246] hover:border-[#C8B89E] transition-colors cursor-pointer"
+            className="w-10 h-10 flex items-center justify-center rounded-sm border border-[#e5e5e5] text-xl text-[#444444] hover:border-[#a3a3a3] transition-colors cursor-pointer"
           >
             −
           </button>
           <div className="text-center">
-            <div className="text-3xl font-bold text-[#2A241D]">
+            <div className="text-3xl font-bold text-[#111111]">
               {data.maxParticipants}
               <span className="text-base font-medium">명</span>
             </div>
-            <p className="text-xs text-[#8a8175] mt-1">
+            <p className="text-xs text-[#737373] mt-1">
               호스트 포함 {data.maxParticipants}명까지 함께해요
             </p>
           </div>
           <button
             type="button"
             onClick={() => adjustCapacity(1)}
-            className="w-10 h-10 flex items-center justify-center rounded-full border border-[#E8E0D6] text-xl text-[#5C5246] hover:border-[#C8B89E] transition-colors cursor-pointer"
+            className="w-10 h-10 flex items-center justify-center rounded-sm border border-[#e5e5e5] text-xl text-[#444444] hover:border-[#a3a3a3] transition-colors cursor-pointer"
           >
             +
           </button>
@@ -154,8 +154,8 @@ export default function Step3({ data, onChange }: Step3Props) {
               onClick={() => onChange({ maxParticipants: n })}
               className={`py-2 rounded-xl text-sm font-medium border transition-colors cursor-pointer ${
                 data.maxParticipants === n
-                  ? "border-signature text-signature bg-[#FFF8F0]"
-                  : "border-[#E8E0D6] text-[#5C5246] bg-white hover:border-[#C8B89E]"
+                  ? "border-signature text-signature bg-[#fafafa]"
+                  : "border-[#e5e5e5] text-[#444444] bg-white hover:border-[#a3a3a3]"
               }`}
             >
               {n}명
@@ -166,7 +166,7 @@ export default function Step3({ data, onChange }: Step3Props) {
 
       {/* Fee */}
       <section className="mb-8">
-        <label className="text-sm font-bold text-[#2A241D] mb-3 block">
+        <label className="text-sm font-bold text-[#111111] mb-3 block">
           참가비 <span className="text-signature">*</span>
         </label>
 
@@ -176,13 +176,13 @@ export default function Step3({ data, onChange }: Step3Props) {
             onClick={() => handleFeeTypeChange("free")}
             className={`relative py-4 rounded-xl text-sm font-bold border-2 transition-colors cursor-pointer ${
               feeType === "free"
-                ? "border-signature bg-[#FFF8F0] text-signature"
-                : "border-[#E8E0D6] bg-white text-[#5C5246] hover:border-[#C8B89E]"
+                ? "border-signature bg-[#fafafa] text-signature"
+                : "border-[#e5e5e5] bg-white text-[#444444] hover:border-[#a3a3a3]"
             }`}
           >
             무료
             {feeType === "free" && (
-              <span className="absolute right-4 top-1/2 -translate-y-1/2 w-5 h-5 bg-signature rounded-full flex items-center justify-center">
+              <span className="absolute right-4 top-1/2 -translate-y-1/2 w-5 h-5 bg-signature rounded-sm flex items-center justify-center">
                 <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
                   <path
                     d="M2 6L5 9L10 3"
@@ -200,8 +200,8 @@ export default function Step3({ data, onChange }: Step3Props) {
             onClick={() => handleFeeTypeChange("paid")}
             className={`py-4 rounded-xl text-sm font-bold border-2 transition-colors cursor-pointer ${
               feeType === "paid"
-                ? "border-signature bg-[#FFF8F0] text-signature"
-                : "border-[#E8E0D6] bg-white text-[#5C5246] hover:border-[#C8B89E]"
+                ? "border-signature bg-[#fafafa] text-signature"
+                : "border-[#e5e5e5] bg-white text-[#444444] hover:border-[#a3a3a3]"
             }`}
           >
             유료
@@ -215,12 +215,12 @@ export default function Step3({ data, onChange }: Step3Props) {
               value={feeAmount}
               onChange={(e) => handleFeeAmountChange(e.target.value)}
               placeholder="참가비를 입력해주세요 (원)"
-              className="w-full px-4 py-3 rounded-xl border border-[#E8E0D6] bg-white text-sm text-[#2A241D] placeholder:text-[#B8AD9E] focus:outline-none focus:border-signature transition-colors"
+              className="w-full px-4 py-3 rounded-xl border border-[#e5e5e5] bg-white text-sm text-[#111111] placeholder:text-[#a3a3a3] focus:outline-none focus:border-signature transition-colors"
             />
           </div>
         )}
 
-        <p className="text-xs text-[#8a8175]">
+        <p className="text-xs text-[#737373]">
           참가비는 장소 대관·재료비 등 실비 정산을 위한 금액이어야 해요. 영리
           목적의 모임은 금지됩니다.
         </p>
@@ -229,8 +229,8 @@ export default function Step3({ data, onChange }: Step3Props) {
       {/* Target Audience */}
       <section className="mb-8">
         <div className="flex items-center justify-between mb-3">
-          <label className="text-sm font-bold text-[#2A241D]">환영 대상</label>
-          <span className="text-xs text-[#8a8175]">(선택)</span>
+          <label className="text-sm font-bold text-[#111111]">환영 대상</label>
+          <span className="text-xs text-[#737373]">(선택)</span>
         </div>
         <div className="flex flex-wrap gap-2">
           {TARGET_OPTIONS.map((opt) => {
@@ -240,10 +240,10 @@ export default function Step3({ data, onChange }: Step3Props) {
                 key={opt.id}
                 type="button"
                 onClick={() => toggleTarget(opt.id)}
-                className={`px-4 py-2 rounded-full text-sm font-medium border transition-colors cursor-pointer ${
+                className={`px-4 py-2 rounded-sm text-sm font-medium border transition-colors cursor-pointer ${
                   selected
                     ? "bg-signature text-white border-signature"
-                    : "bg-white text-[#5C5246] border-[#E8E0D6] hover:border-[#C8B89E]"
+                    : "bg-white text-[#444444] border-[#e5e5e5] hover:border-[#a3a3a3]"
                 }`}
               >
                 {opt.emoji && <span className="mr-1">{opt.emoji}</span>}
@@ -257,17 +257,17 @@ export default function Step3({ data, onChange }: Step3Props) {
       {/* Tags */}
       <section className="mb-8">
         <div className="flex items-center justify-between mb-3">
-          <label className="text-sm font-bold text-[#2A241D]">태그</label>
-          <span className="text-xs text-[#8a8175]">
+          <label className="text-sm font-bold text-[#111111]">태그</label>
+          <span className="text-xs text-[#737373]">
             {data.tags.length} / {MAX_TAGS}
           </span>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2 px-4 py-3 rounded-xl border border-[#E8E0D6] bg-white mb-2">
+        <div className="flex flex-wrap items-center gap-2 px-4 py-3 rounded-xl border border-[#e5e5e5] bg-white mb-2">
           {data.tags.map((tag) => (
             <span
               key={tag}
-              className="inline-flex items-center gap-1 px-3 py-1 bg-[#FFF8F0] text-signature text-sm rounded-full border border-signature/30"
+              className="inline-flex items-center gap-1 px-3 py-1 bg-[#fafafa] text-signature text-sm rounded-sm border border-signature/30"
             >
               # {tag}
               <button
@@ -286,19 +286,19 @@ export default function Step3({ data, onChange }: Step3Props) {
               onChange={(e) => setTagInput(e.target.value)}
               onKeyDown={handleTagKeyDown}
               placeholder="태그 입력 후 엔터"
-              className="flex-1 min-w-[120px] text-sm text-[#2A241D] placeholder:text-[#B8AD9E] outline-none bg-transparent"
+              className="flex-1 min-w-[120px] text-sm text-[#111111] placeholder:text-[#a3a3a3] outline-none bg-transparent"
             />
           )}
         </div>
 
         <div className="flex items-center gap-2 flex-wrap">
-          <span className="text-xs text-[#8a8175]">추천:</span>
+          <span className="text-xs text-[#737373]">추천:</span>
           {SUGGESTED_TAGS.filter((t) => !data.tags.includes(t)).map((tag) => (
             <button
               key={tag}
               type="button"
               onClick={() => addTag(tag)}
-              className="text-xs text-[#8a8175] px-2.5 py-1 bg-[#F4EFE6] rounded-full hover:bg-[#E8E0D6] transition-colors cursor-pointer"
+              className="text-xs text-[#737373] px-2.5 py-1 bg-[#f5f5f5] rounded-sm hover:bg-[#e5e5e5] transition-colors cursor-pointer"
             >
               + {tag}
             </button>

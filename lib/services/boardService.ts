@@ -307,6 +307,7 @@ export async function getBoardPostById(id: string) {
 export async function createBoardPost(
   data: CreateBoardPostRequest,
   authorId: string,
+  authorTeam: string | null,
 ) {
   return prisma.boardPost.create({
     data: {
@@ -316,6 +317,7 @@ export async function createBoardPost(
       images: data.images ?? [],
       tags: data.tags ?? [],
       authorId,
+      authorTeam,
     },
   });
 }
@@ -432,18 +434,20 @@ export async function getBoardCommentParent(commentId: string) {
 export async function createBoardComment({
   postId,
   authorId,
+  authorTeam,
   content,
   parentId,
   depth,
 }: {
   postId: string;
   authorId: string;
+  authorTeam: string | null;
   content: string;
   parentId?: string;
   depth: number;
 }) {
   return prisma.boardComment.create({
-    data: { postId, authorId, content, parentId: parentId ?? null, depth },
+    data: { postId, authorId, authorTeam, content, parentId: parentId ?? null, depth },
     include: {
       author: { select: authorSelect },
       replies: { select: { id: true } },

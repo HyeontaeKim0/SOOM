@@ -101,7 +101,7 @@ export default function CreateMeetingPage() {
   const isLastStep = currentStep === TOTAL_STEPS;
 
   return (
-    <div className="flex flex-col min-h-screen bg-[#FBF7F3] font-sans">
+    <div className="flex flex-col min-h-screen bg-[#ffffff] font-sans">
       <div className="flex-1 w-full max-w-2xl mx-auto px-6 pt-10 pb-28">
         {currentStep === 1 && <Step1 data={formData} onChange={updateForm} />}
         {currentStep === 2 && <Step2 data={formData} onChange={updateForm} />}
@@ -110,19 +110,19 @@ export default function CreateMeetingPage() {
       </div>
 
       {/* Bottom Bar */}
-      <div className="fixed bottom-0 left-0 right-0 bg-white border-t border-[#E8E0D6]">
+      <div className="fixed bottom-0 left-0 right-0 bg-white border-t border-[#e5e5e5]">
         <div className="max-w-2xl mx-auto flex items-center justify-between px-6 py-4">
           <div className="flex items-center gap-4">
             <button
               type="button"
               onClick={handlePrev}
-              className="flex items-center gap-1 text-sm font-medium text-[#5C5246] hover:text-[#2A241D] transition-colors cursor-pointer"
+              className="flex items-center gap-1 text-sm font-medium text-[#444444] hover:text-[#111111] transition-colors cursor-pointer"
             >
               ← {currentStep === 1 ? "취소" : "이전"}
             </button>
             <button
               type="button"
-              className="text-sm text-[#8a8175] hover:text-[#5C5246] transition-colors cursor-pointer"
+              className="text-sm text-[#737373] hover:text-[#444444] transition-colors cursor-pointer"
             >
               임시저장
             </button>
@@ -131,7 +131,7 @@ export default function CreateMeetingPage() {
             type="button"
             onClick={handleNext}
             disabled={isSubmitting}
-            className="px-8 py-3 bg-signature text-white text-sm font-bold rounded-xl hover:bg-[#C06E25] transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+            className="px-8 py-3 bg-signature text-white text-sm font-bold rounded-xl hover:bg-[#333333] transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
           >
             {isSubmitting
               ? "게시 중..."

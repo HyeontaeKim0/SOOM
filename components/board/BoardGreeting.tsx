@@ -18,6 +18,7 @@ export default function BoardGreeting() {
         {getDisplayName({
           userId,
           role: session?.user?.role,
+          team: session?.user?.team,
         })}
       </span>{" "}
       님, 자유롭게 이야기를 나눠보세요.

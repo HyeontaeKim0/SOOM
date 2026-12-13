@@ -168,7 +168,7 @@ export default function BoardDetailClient({
   };
 
   return (
-    <article className="flex flex-col bg-white rounded-2xl shadow-sm border border-gray-100 px-4 py-5 md:px-8 md:py-8 gap-5 md:gap-6">
+    <article className="flex flex-col bg-white rounded-2xl shadow-sm border border-neutral-200 px-4 py-5 md:px-8 md:py-8 gap-5 md:gap-6">
       {/* 헤더 영역 */}
       <div className="flex flex-col gap-3">
         <div className="flex items-start justify-between gap-4">
@@ -183,10 +183,10 @@ export default function BoardDetailClient({
                       key={key}
                       type="button"
                       onClick={() => setEditCategory(key)}
-                      className={`px-3 py-1 rounded-full text-xs font-semibold border transition-colors ${
+                      className={`px-3 py-1 rounded-sm text-xs font-semibold border transition-colors ${
                         editCategory === key
                           ? "bg-signature text-white border-signature"
-                          : "bg-white text-[#6B6358] border-[#E0D9D0] hover:border-signature hover:text-signature"
+                          : "bg-white text-[#555555] border-[#e5e5e5] hover:border-signature hover:text-signature"
                       }`}
                     >
                       {label}
@@ -194,7 +194,7 @@ export default function BoardDetailClient({
                   ))}
               </div>
             ) : (
-              <span className="text-xs font-semibold text-signature bg-signature/15 rounded-full px-3 py-1 w-fit">
+              <span className="text-xs font-semibold text-signature bg-signature/15 rounded-sm px-3 py-1 w-fit">
                 {BOARD_CATEGORY_LABELS[post.category] ?? post.category}
               </span>
             )}
@@ -207,10 +207,10 @@ export default function BoardDetailClient({
                 onChange={(e) => setEditTitle(e.target.value)}
                 maxLength={100}
                 placeholder="제목을 입력해주세요"
-                className="w-full border border-[#E0D9D0] rounded-xl px-4 py-2.5 text-base font-bold text-[#2A241D] placeholder-[#C0B8B0] focus:outline-none focus:border-signature transition-colors"
+                className="w-full border border-[#e5e5e5] rounded-xl px-4 py-2.5 text-base font-bold text-[#111111] placeholder-[#a3a3a3] focus:outline-none focus:border-signature transition-colors"
               />
             ) : (
-              <h1 className="text-lg md:text-xl font-bold text-[#2A241D] leading-snug">
+              <h1 className="text-lg md:text-xl font-bold text-[#111111] leading-snug">
                 {post.title}
               </h1>
             )}
@@ -218,7 +218,7 @@ export default function BoardDetailClient({
         </div>
 
         {/* 작성자 정보 + 메타 */}
-        <div className="flex items-center justify-between text-xs text-[#8C8478] border-b border-gray-100 pb-5">
+        <div className="flex items-center justify-between text-xs text-[#737373] border-b border-neutral-200 pb-5">
           <div className="flex items-center gap-2.5">
             <Image
               src={DefaultProfile}
@@ -227,7 +227,7 @@ export default function BoardDetailClient({
               height={30}
               className="rounded-full"
             />
-            <span className="font-semibold text-[#6B6358]">
+            <span className="font-semibold text-[#555555]">
               {post.author.displayName}
             </span>
             <span>·</span>
@@ -275,12 +275,12 @@ export default function BoardDetailClient({
             maxLength={3000}
             rows={14}
             placeholder="내용을 입력해주세요"
-            className="w-full border border-[#E0D9D0] rounded-xl px-4 py-3 text-sm text-[#2A241D] placeholder-[#C0B8B0] focus:outline-none focus:border-signature transition-colors resize-none leading-relaxed"
+            className="w-full border border-[#e5e5e5] rounded-xl px-4 py-3 text-sm text-[#111111] placeholder-[#a3a3a3] focus:outline-none focus:border-signature transition-colors resize-none leading-relaxed"
           />
         </div>
       ) : (
         <div className="flex flex-col gap-4">
-          <div className="text-sm text-[#2A241D] leading-7 whitespace-pre-wrap min-h-[120px]">
+          <div className="text-sm text-[#111111] leading-7 whitespace-pre-wrap min-h-[120px]">
             {post.content}
           </div>
           <PostImageGallery images={post.images ?? []} />
@@ -314,7 +314,7 @@ export default function BoardDetailClient({
             <>
               <button
                 onClick={handleCancelEdit}
-                className="px-4 py-1.5 rounded-lg text-sm font-semibold border border-[#E0D9D0] text-[#6B6358] hover:bg-[#F5F0EB] transition-colors"
+                className="px-4 py-1.5 rounded-lg text-sm font-semibold border border-[#e5e5e5] text-[#555555] hover:bg-[#f5f5f5] transition-colors"
               >
                 취소
               </button>
@@ -326,7 +326,7 @@ export default function BoardDetailClient({
                   !editContent.trim() ||
                   !editCategory
                 }
-                className="px-4 py-1.5 rounded-lg text-sm font-semibold bg-[#2A241D] text-white hover:bg-[#3D3530] transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+                className="px-4 py-1.5 rounded-lg text-sm font-semibold bg-[#111111] text-white hover:bg-[#333333] transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
               >
                 {isSaving ? "저장 중..." : "저장"}
               </button>
@@ -335,7 +335,7 @@ export default function BoardDetailClient({
             <>
               <button
                 onClick={() => setIsEditing(true)}
-                className="px-4 py-1.5 rounded-lg text-sm font-semibold border border-[#E0D9D0] text-[#6B6358] hover:bg-[#F5F0EB] transition-colors"
+                className="px-4 py-1.5 rounded-lg text-sm font-semibold border border-[#e5e5e5] text-[#555555] hover:bg-[#f5f5f5] transition-colors"
               >
                 수정
               </button>
@@ -354,17 +354,17 @@ export default function BoardDetailClient({
       {/* 태그 */}
       {isEditing ? (
         <div className="flex flex-col gap-1.5">
-          <div className="flex flex-wrap items-center gap-2 border border-[#E0D9D0] rounded-xl px-4 py-3 min-h-[48px] focus-within:border-signature transition-colors">
+          <div className="flex flex-wrap items-center gap-2 border border-[#e5e5e5] rounded-xl px-4 py-3 min-h-[48px] focus-within:border-signature transition-colors">
             {editTags.map((tag) => (
               <span
                 key={tag}
-                className="flex items-center gap-1 text-xs text-[#5f7a4a] bg-[#f1f5e8] rounded-full px-3 py-1"
+                className="flex items-center gap-1 text-xs text-[#333333] bg-[#f5f5f5] rounded-sm px-3 py-1"
               >
                 #{tag}
                 <button
                   type="button"
                   onClick={() => setEditTags(editTags.filter((t) => t !== tag))}
-                  className="ml-1 text-[#5f7a4a] hover:text-red-400 transition-colors leading-none"
+                  className="ml-1 text-[#333333] hover:text-red-400 transition-colors leading-none"
                 >
                   ×
                 </button>
@@ -379,21 +379,21 @@ export default function BoardDetailClient({
                 placeholder={
                   editTags.length === 0 ? "#태그 입력 (Enter로 추가)" : ""
                 }
-                className="flex-1 min-w-[120px] text-sm text-[#2A241D] placeholder-[#C0B8B0] focus:outline-none bg-transparent"
+                className="flex-1 min-w-[120px] text-sm text-[#111111] placeholder-[#a3a3a3] focus:outline-none bg-transparent"
               />
             )}
           </div>
-          <p className="text-xs text-[#C0B8B0]">
+          <p className="text-xs text-[#a3a3a3]">
             최대 5개, Enter 또는 쉼표로 추가
           </p>
         </div>
       ) : (
         post.tags.length > 0 && (
-          <div className="flex flex-wrap gap-1.5 border-t border-gray-50 pt-4">
+          <div className="flex flex-wrap gap-1.5 border-t border-neutral-200 pt-4">
             {post.tags.map((tag) => (
               <span
                 key={tag}
-                className="text-xs text-[#5f7a4a] bg-[#f1f5e8] rounded-full px-3 py-1"
+                className="text-xs text-[#333333] bg-[#f5f5f5] rounded-sm px-3 py-1"
               >
                 #{tag}
               </span>

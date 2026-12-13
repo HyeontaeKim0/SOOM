@@ -15,14 +15,14 @@ export default async function AdminMeetingsPage({
   return (
     <div>
       <div className="mb-6 flex items-center justify-between">
-        <h1 className="text-xl font-bold text-gray-800">모임 관리</h1>
-        <span className="text-sm text-gray-400">총 {total}개</span>
+        <h1 className="text-xl font-bold text-neutral-800">모임 관리</h1>
+        <span className="text-sm text-neutral-400">총 {total}개</span>
       </div>
 
-      <div className="rounded-xl border border-gray-100 bg-white shadow-sm overflow-hidden">
+      <div className="rounded-xl border border-neutral-200 bg-white shadow-sm overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
-            <thead className="border-b border-gray-100 bg-[#FBF7F3] text-xs text-gray-500 uppercase tracking-wide">
+            <thead className="border-b border-neutral-200 bg-[#ffffff] text-xs text-neutral-500 uppercase tracking-wide">
               <tr>
                 <th className="px-4 py-3 text-left">제목</th>
                 <th className="px-4 py-3 text-center">카테고리</th>
@@ -35,46 +35,46 @@ export default async function AdminMeetingsPage({
                 <th className="px-4 py-3 text-center">관리</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-gray-50">
+            <tbody className="divide-y divide-neutral-200">
               {meetings.map((meeting) => (
                 <tr
                   key={meeting.id}
-                  className="hover:bg-gray-50 transition-colors"
+                  className="hover:bg-neutral-50 transition-colors"
                 >
                   <td className="px-4 py-3 max-w-[180px]">
-                    <span className="text-gray-700 line-clamp-1">
+                    <span className="text-neutral-700 line-clamp-1">
                       {meeting.title}
                     </span>
                   </td>
                   <td className="px-4 py-3 text-center">
-                    <span className="inline-block rounded-full bg-gray-100 px-2 py-0.5 text-xs text-gray-500">
+                    <span className="inline-block rounded-sm bg-neutral-100 px-2 py-0.5 text-xs text-neutral-500">
                       {meeting.category}
                     </span>
                   </td>
-                  <td className="px-4 py-3 text-xs text-gray-400">
+                  <td className="px-4 py-3 text-xs text-neutral-400">
                     {meeting.host.nickname || meeting.host.email}
                   </td>
-                  <td className="px-4 py-3 text-xs text-gray-500 max-w-[120px] truncate">
+                  <td className="px-4 py-3 text-xs text-neutral-500 max-w-[120px] truncate">
                     {meeting.location}
                   </td>
-                  <td className="px-4 py-3 text-center text-xs text-gray-500">
+                  <td className="px-4 py-3 text-center text-xs text-neutral-500">
                     {meeting.date}
                   </td>
-                  <td className="px-4 py-3 text-center text-gray-600">
+                  <td className="px-4 py-3 text-center text-neutral-600">
                     {meeting.maxParticipants}명
                   </td>
                   <td className="px-4 py-3 text-center">
                     <span
-                      className={`inline-block rounded-full px-2 py-0.5 text-xs font-medium ${
+                      className={`inline-block rounded-sm px-2 py-0.5 text-xs font-medium ${
                         meeting.isOnline
-                          ? "bg-blue-50 text-blue-500"
-                          : "bg-green-50 text-green-600"
+                          ? "bg-neutral-50 text-neutral-500"
+                          : "bg-neutral-50 text-neutral-600"
                       }`}
                     >
                       {meeting.isOnline ? "온라인" : "오프라인"}
                     </span>
                   </td>
-                  <td className="px-4 py-3 text-center text-xs text-gray-400">
+                  <td className="px-4 py-3 text-center text-xs text-neutral-400">
                     {new Date(meeting.createdAt).toLocaleDateString("ko-KR")}
                   </td>
                   <td className="px-4 py-3 text-center">
@@ -114,8 +114,8 @@ function Pagination({
           href={`${basePath}?page=${p}`}
           className={`rounded-lg px-3 py-1.5 transition-colors ${
             p === page
-              ? "bg-[#d97b2c] text-white"
-              : "bg-white text-gray-600 hover:bg-[#FBF7F3]"
+              ? "bg-[#000000] text-white"
+              : "bg-white text-neutral-600 hover:bg-[#ffffff]"
           }`}
         >
           {p}

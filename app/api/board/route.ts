@@ -65,6 +65,7 @@ export async function POST(request: Request) {
     const post = await createBoardPost(
       normalizeBoardPostBody(body),
       session.user.id,
+      session.user.team,
     );
     // 생성 결과에는 authorId가 들어 있으므로 그대로 내려보내지 않는다. 화면에는 id만 필요하다.
     return NextResponse.json({ id: post.id }, { status: 201 });

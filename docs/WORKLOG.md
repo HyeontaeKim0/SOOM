@@ -7,10 +7,31 @@
 
 ---
 
+## 2026-12-12 · 응원팀 선택과 팀별 익명 이름
+
+- **왜**: 가입할 때 응원팀을 고르고, 익명 이름이 팀을 따르게 한다(예: "지나가는 사자 1234"). 글의 이름은 쓸 때의 팀을 유지한다.
+- **무엇을** (`f7fc9a0`)
+  - DB: `User.team`, `BoardPost.authorTeam`, `BoardComment.authorTeam` 추가 (마이그레이션 `20261212000000_add_team`)
+  - 팀 10개 목록(`lib/utils/teams.ts`), 선택 화면(`/team`, `/home`). 비로그인은 쿠키, 로그인은 계정에도 저장
+  - 커뮤니티는 팀을 고른 로그인 사용자만(`requireTeamUser`). 마이페이지에서 팀 변경
+  - 팀 정보 없는 예전 글은 "지나가는 숨숨 XXXX" 유지
+- **검증**: `npm test` 57개 통과 / `npm run typecheck` 통과 / `npm run lint` 에러 0. 로컬 DB에 마이그레이션 적용 확인(미적용이던 `add_user_role` 포함). 브라우저에서 팀 선택·글쓰기 흐름은 확인하지 못했다.
+- **남은 일 / 메모**: 배포 DB에는 `prisma migrate deploy` 필요. 경기 일정 테이블과 캘린더, 예매 링크.
+
+## 2026-12-12 · UI: 둥근 모서리 줄이기, 임시 흑백 테마
+
+- **왜**: 둥근 모서리가 과해 보인다는 피드백. 색은 정식 디자인 전까지 흑백으로 둔다.
+- **무엇을** (`f7fc9a0`)
+  - `app/globals.css`: `--radius` 0.125rem, 강조색 검정, 다크 모드 배경 덮어쓰기 제거
+  - 코드에 직접 적힌 색과 Tailwind 색 클래스를 회색 계열로 교체, 알약 모양(`rounded-full`)은 각지게. 로고는 `assets/logo/SundayPpatta.png`로 교체(헤더·로그인 창, 로고 원래 색 유지)
+  - 서비스 이름을 SUNDAY PPATTA로: 탭 제목·사이트 설명·로그인 문구·관리자 제목. 탭·홈 화면 아이콘은 `app/icon.png`·`app/apple-icon.png`
+  - 유지: 삭제·오류·알림의 빨간색, Google 로고 색, 아바타·작은 점·모바일 글쓰기 버튼의 원형
+- **검증**: `npm test` 56개 통과 / `npm run typecheck` 통과 / `npm run lint` 에러 0. CSS를 따로 컴파일해 새 값이 들어가는 것을 확인. 실행 중인 dev 서버는 이전 CSS를 내주고 있었고, 화면은 직접 보지 못했다.
+
 ## 2026-12-12 · 야구 앱 MVP 틀: 캘린더·커뮤니티·마이 3탭
 
 - **왜**: 야구 앱으로 피보팅. 기능을 붙이기 전에 화면 구조를 먼저 잡는다.
-- **무엇을** (커밋 전)
+- **무엇을** (`f8cb536`)
   - 탭을 캘린더(`/home`, 메인)·커뮤니티(`/board`)·마이(`/profile`)로 변경. 데스크톱 상단에도 같은 메뉴 추가(`components/navBar/navItems.ts`)
   - `/`와 로고는 `/home`으로. 캘린더는 비로그인 허용, 내용은 자리표시
   - 커뮤니티는 로그인 필요: `/board`, `/board/[id]`, `/hot`, `GET /api/board`. 비로그인은 `/home`으로 보냄
@@ -22,7 +43,7 @@
 ## 2026-12-12 · 게시판: 글 작성 응답의 authorId 노출, 댓글 검증 누락 수정
 
 - **왜**: 코드 리뷰에서 (1) 글 작성 응답에 `authorId`가 그대로 나가고 (2) 댓글 작성이 `parentId`·`postId`를 확인하지 않는 것이 발견됐다. 다른 글의 댓글을 부모로 지정할 수 있었고, depth 제한이 서버에 없어 깊은 답글은 화면에서 사라졌다.
-- **무엇을** (커밋 전)
+- **무엇을** (`5fd6dcf`)
   - `POST /api/board`: 응답을 `{ id }`로 축소(화면은 id만 사용)
   - `POST /api/board/[id]/comments`: 없는 글·부모 댓글, 다른 글의 부모는 404. 최대 depth(2) 초과, 잘못된 JSON·타입은 400
   - 검증 로직은 `lib/validation/boardComment.ts`로 분리, `createBoardComment`는 검증된 `depth`를 받음

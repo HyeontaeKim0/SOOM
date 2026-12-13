@@ -121,13 +121,13 @@ export default function PostImagePicker({
 
   return (
     <div className="flex flex-col gap-2">
-      <label className="text-sm font-bold text-[#4A4A4A]">
+      <label className="text-sm font-bold text-[#333333]">
         이미지{" "}
-        <span className="text-xs text-[#C0B8B0] font-normal">
+        <span className="text-xs text-[#a3a3a3] font-normal">
           (최대 {BOARD_POST_IMAGES_MAX}장, JPG/PNG/WEBP, 5MB 이하)
         </span>
       </label>
-      <p className="text-xs text-[#8C8478]">
+      <p className="text-xs text-[#737373]">
         갤러리가 보이지 않으면 「파일」에서 사진을 선택해 주세요.
       </p>
 
@@ -135,7 +135,7 @@ export default function PostImagePicker({
         {images.map((image, index) => (
           <div
             key={image}
-            className="relative w-24 h-24 rounded-xl overflow-hidden border border-[#E0D9D0] bg-[#F5F0EB]"
+            className="relative w-24 h-24 rounded-xl overflow-hidden border border-[#e5e5e5] bg-[#f5f5f5]"
           >
             <Image
               src={getOptimizedCloudinaryUrl(image, { width: 200 })}
@@ -148,7 +148,7 @@ export default function PostImagePicker({
               <button
                 type="button"
                 onClick={() => removeImage(index)}
-                className="absolute top-1 right-1 w-6 h-6 rounded-full bg-black/60 text-white text-sm leading-none hover:bg-black/80 transition-colors"
+                className="absolute top-1 right-1 w-6 h-6 rounded-sm bg-black/60 text-white text-sm leading-none hover:bg-black/80 transition-colors"
                 aria-label="이미지 삭제"
               >
                 ×
@@ -160,7 +160,7 @@ export default function PostImagePicker({
         {uploadingImages.map((item) => (
           <div
             key={item.id}
-            className="relative w-24 h-24 rounded-xl overflow-hidden border border-[#E0D9D0] bg-[#F5F0EB]"
+            className="relative w-24 h-24 rounded-xl overflow-hidden border border-[#e5e5e5] bg-[#f5f5f5]"
           >
             <Image
               src={item.previewUrl}
@@ -180,7 +180,7 @@ export default function PostImagePicker({
             type="button"
             onClick={() => inputRef.current?.click()}
             disabled={uploadingImages.length > 0}
-            className="w-24 h-24 rounded-xl border border-dashed border-[#D5CEC4] bg-[#FBF7F3] text-[#8C8478] hover:border-signature hover:text-signature transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+            className="w-24 h-24 rounded-xl border border-dashed border-[#d4d4d4] bg-[#ffffff] text-[#737373] hover:border-signature hover:text-signature transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
           >
             <div className="flex flex-col items-center justify-center gap-1 h-full text-xs font-semibold">
               <span className="text-2xl leading-none">+</span>

@@ -38,11 +38,11 @@ export default function InAppBrowserNotice() {
   }
 
   return (
-    <div className="border-b border-[#E8E2DA] bg-[#FFF8F0] px-4 py-3">
+    <div className="border-b border-[#e5e5e5] bg-[#fafafa] px-4 py-3">
       <div className="mx-auto flex w-full max-w-3xl items-start justify-between gap-3">
-        <p className="text-xs leading-relaxed text-[#5C5246]">
+        <p className="text-xs leading-relaxed text-[#444444]">
           어플 내부 브라우저에서는 Google 로그인이 되지 않을 수 있어요.{" "}
-          <span className="font-semibold text-[#2A241D]">
+          <span className="font-semibold text-[#111111]">
             우측 상단 메뉴(⋯) → 외부 브라우저에서 열기
           </span>
           로 접속해 주세요.
@@ -53,7 +53,7 @@ export default function InAppBrowserNotice() {
             writeDismissed();
             setClosed(true);
           }}
-          className="shrink-0 text-xs text-[#8C8478] hover:text-[#2A241D] transition-colors"
+          className="shrink-0 text-xs text-[#737373] hover:text-[#111111] transition-colors"
           aria-label="안내 닫기"
         >
           닫기

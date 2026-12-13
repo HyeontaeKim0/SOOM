@@ -25,12 +25,12 @@ export default async function AdminPostsPage({
     <div>
       <div className="mb-6 flex items-center justify-between gap-4">
         <div>
-          <h1 className="text-xl font-bold text-gray-800">게시글 관리</h1>
-          <span className="text-sm text-gray-400">총 {total}개</span>
+          <h1 className="text-xl font-bold text-neutral-800">게시글 관리</h1>
+          <span className="text-sm text-neutral-400">총 {total}개</span>
         </div>
         <Link
           href="/admin/posts/create"
-          className="shrink-0 rounded-lg bg-[#d97b2c] px-4 py-2 text-sm font-semibold text-white hover:bg-[#c46a1f] transition-colors"
+          className="shrink-0 rounded-lg bg-[#000000] px-4 py-2 text-sm font-semibold text-white hover:bg-[#333333] transition-colors"
         >
           공지 작성
         </Link>
@@ -40,10 +40,10 @@ export default async function AdminPostsPage({
       <div className="mb-4 flex flex-wrap gap-2">
         <a
           href="/admin/posts"
-          className={`rounded-full px-3 py-1 text-xs font-medium transition-colors ${
+          className={`rounded-sm px-3 py-1 text-xs font-medium transition-colors ${
             !category
-              ? "bg-[#d97b2c] text-white"
-              : "bg-white text-gray-500 border border-gray-200 hover:border-[#d97b2c] hover:text-[#d97b2c]"
+              ? "bg-[#000000] text-white"
+              : "bg-white text-neutral-500 border border-neutral-200 hover:border-[#000000] hover:text-[#000000]"
           }`}
         >
           전체
@@ -52,10 +52,10 @@ export default async function AdminPostsPage({
           <a
             key={key}
             href={`/admin/posts?category=${key}`}
-            className={`rounded-full px-3 py-1 text-xs font-medium transition-colors ${
+            className={`rounded-sm px-3 py-1 text-xs font-medium transition-colors ${
               category === key
-                ? "bg-[#d97b2c] text-white"
-                : "bg-white text-gray-500 border border-gray-200 hover:border-[#d97b2c] hover:text-[#d97b2c]"
+                ? "bg-[#000000] text-white"
+                : "bg-white text-neutral-500 border border-neutral-200 hover:border-[#000000] hover:text-[#000000]"
             }`}
           >
             {label}
@@ -63,10 +63,10 @@ export default async function AdminPostsPage({
         ))}
       </div>
 
-      <div className="rounded-xl border border-gray-100 bg-white shadow-sm overflow-hidden">
+      <div className="rounded-xl border border-neutral-200 bg-white shadow-sm overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
-            <thead className="border-b border-gray-100 bg-[#FBF7F3] text-xs text-gray-500 uppercase tracking-wide">
+            <thead className="border-b border-neutral-200 bg-[#ffffff] text-xs text-neutral-500 uppercase tracking-wide">
               <tr>
                 <th className="px-4 py-3 text-left">제목</th>
                 <th className="px-4 py-3 text-center">카테고리</th>
@@ -78,42 +78,42 @@ export default async function AdminPostsPage({
                 <th className="px-4 py-3 text-center">관리</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-gray-50">
+            <tbody className="divide-y divide-neutral-200">
               {posts.map((post) => (
-                <tr key={post.id} className="hover:bg-gray-50 transition-colors">
+                <tr key={post.id} className="hover:bg-neutral-50 transition-colors">
                   <td className="px-4 py-3 max-w-[200px]">
                     <Link
                       href={`/board/${post.id}`}
                       target="_blank"
-                      className="text-gray-700 hover:text-[#d97b2c] transition-colors line-clamp-1"
+                      className="text-neutral-700 hover:text-[#000000] transition-colors line-clamp-1"
                     >
                       {post.title}
                     </Link>
                   </td>
                   <td className="px-4 py-3 text-center">
                     <span
-                      className={`inline-block rounded-full px-2 py-0.5 text-xs font-medium ${
+                      className={`inline-block rounded-sm px-2 py-0.5 text-xs font-medium ${
                         post.category === "notice"
-                          ? "bg-orange-100 text-[#d97b2c]"
-                          : "bg-gray-100 text-gray-500"
+                          ? "bg-neutral-100 text-[#000000]"
+                          : "bg-neutral-100 text-neutral-500"
                       }`}
                     >
                       {CATEGORIES[post.category] ?? post.category}
                     </span>
                   </td>
-                  <td className="px-4 py-3 text-xs text-gray-400">
+                  <td className="px-4 py-3 text-xs text-neutral-400">
                     {post.author.nickname || post.author.email}
                   </td>
-                  <td className="px-4 py-3 text-center text-gray-600">
+                  <td className="px-4 py-3 text-center text-neutral-600">
                     {post.viewCount}
                   </td>
-                  <td className="px-4 py-3 text-center text-gray-600">
+                  <td className="px-4 py-3 text-center text-neutral-600">
                     {post.likeCount}
                   </td>
-                  <td className="px-4 py-3 text-center text-gray-600">
+                  <td className="px-4 py-3 text-center text-neutral-600">
                     {post._count.comments}
                   </td>
-                  <td className="px-4 py-3 text-center text-xs text-gray-400">
+                  <td className="px-4 py-3 text-center text-xs text-neutral-400">
                     {new Date(post.createdAt).toLocaleDateString("ko-KR")}
                   </td>
                   <td className="px-4 py-3 text-center">
@@ -157,8 +157,8 @@ function Pagination({
           href={`${basePath}page=${p}`}
           className={`rounded-lg px-3 py-1.5 transition-colors ${
             p === page
-              ? "bg-[#d97b2c] text-white"
-              : "bg-white text-gray-600 hover:bg-[#FBF7F3]"
+              ? "bg-[#000000] text-white"
+              : "bg-white text-neutral-600 hover:bg-[#ffffff]"
           }`}
         >
           {p}

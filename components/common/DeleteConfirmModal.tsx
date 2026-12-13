@@ -33,19 +33,19 @@ export default function DeleteConfirmModal({
     <Modal state={state}>
       <Modal.Backdrop isDismissable={!isPending}>
         <Modal.Container placement="center" size="sm">
-          <Modal.Dialog className="bg-[#FBF7F3] rounded-2xl p-6 md:p-8">
+          <Modal.Dialog className="bg-[#ffffff] rounded-2xl p-6 md:p-8">
             <Modal.Header className="flex justify-end">
               <Modal.CloseTrigger
-                className="text-[#8C8478] hover:text-[#2A241D] transition-colors text-xl disabled:opacity-40 disabled:cursor-not-allowed"
+                className="text-[#737373] hover:text-[#111111] transition-colors text-xl disabled:opacity-40 disabled:cursor-not-allowed"
                 isDisabled={isPending}
               />
             </Modal.Header>
 
             <Modal.Body className="flex flex-col items-center gap-3 pb-2 text-center">
-              <Modal.Heading className="text-lg font-bold text-[#2A241D]">
+              <Modal.Heading className="text-lg font-bold text-[#111111]">
                 {title}
               </Modal.Heading>
-              <p className="text-sm text-[#8C8478]">{description}</p>
+              <p className="text-sm text-[#737373]">{description}</p>
             </Modal.Body>
 
             <Modal.Footer className="flex gap-2 pt-4">
@@ -53,7 +53,7 @@ export default function DeleteConfirmModal({
                 type="button"
                 onClick={state.close}
                 disabled={isPending}
-                className="flex-1 px-4 py-2.5 rounded-xl text-sm font-semibold border border-[#E0D9D0] text-[#6B6358] hover:bg-[#F5F0EB] transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+                className="flex-1 px-4 py-2.5 rounded-xl text-sm font-semibold border border-[#e5e5e5] text-[#555555] hover:bg-[#f5f5f5] transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
               >
                 {cancelLabel}
               </button>

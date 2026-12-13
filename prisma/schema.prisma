@@ -49,6 +49,7 @@ model User {
   emailVerified DateTime?
   image         String?
   nickname      String?
+  team          String?
   bio           String?   @db.Text
   role          Role      @default(USER)
   accounts      Account[]
@@ -104,6 +105,8 @@ model BoardPost {
   viewCount    Int            @default(0)
   likeCount    Int            @default(0)
   authorId     String
+  // 글을 쓸 때의 응원팀. 팀을 바꿔도 예전 글의 익명 이름은 유지한다.
+  authorTeam   String?
   author       User           @relation(fields: [authorId], references: [id], onDelete: Cascade)
   comments     BoardComment[]
   likes        BoardPostLike[]
@@ -143,6 +146,7 @@ model BoardComment {
   postId            String
   post              BoardPost         @relation(fields: [postId], references: [id], onDelete: Cascade)
   authorId          String
+  authorTeam        String?
   author            User              @relation(fields: [authorId], references: [id], onDelete: Cascade)
   parentId          String?
   parent            BoardComment?     @relation("CommentReplies", fields: [parentId], references: [id], onDelete: Cascade)
