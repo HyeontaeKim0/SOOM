@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { cookies } from "next/headers";
 import { auth } from "@/auth";
+import GameCalendar from "@/components/calendar/GameCalendar";
 import TeamPicker from "@/components/team/TeamPicker";
+import { getTodayKST } from "@/lib/utils/kstDate";
 import { findTeam, TEAM_COOKIE } from "@/lib/utils/teams";
 
 export const metadata: Metadata = {
@@ -32,9 +34,14 @@ export default async function HomePage() {
                 팀 변경
               </Link>
             </div>
-            <p className="text-sm text-text-signature">
-              경기 일정을 준비하고 있어요.
+            <p className="rounded-sm bg-[#f5f5f5] px-3 py-2 text-sm font-semibold">
+              지금 보이는 일정은 화면 확인용 샘플이에요. 실제 경기 일정이 아니에요.
             </p>
+            <GameCalendar
+              key={team.code}
+              teamCode={team.code}
+              today={getTodayKST().toISOString().slice(0, 10)}
+            />
           </>
         ) : (
           <>
