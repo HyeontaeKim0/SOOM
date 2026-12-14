@@ -1,7 +1,9 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import { TEAM_IMAGES } from "@/components/team/teamImages";
 import { getGames, getResult, getLastGameDate } from "@/lib/games/games";
 import { findTeam, type TeamCode } from "@/lib/utils/teams";
 
@@ -141,27 +143,46 @@ export default function GameCalendar({
         selectedGames.map((game) => {
           const home = findTeam(game.home)!;
           const away = findTeam(game.away)!;
+          const mine = findTeam(teamCode)!;
+          const rival = game.home === teamCode ? away : home;
 
           return (
             <div
               key={game.id}
-              className="flex flex-col gap-3 rounded-lg border border-[#e5e5e5] p-4"
+              className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-[#e5e5e5] p-4"
             >
-              {game.series && (
-                <span className="text-sm font-bold">{game.series}</span>
-              )}
-              <span className="text-sm text-[#737373]">
-                {month}월 {Number(game.date.slice(8))}일 · {game.time} ·{" "}
-                {home.stadium}
-              </span>
-              <span className="text-lg font-bold">
-                {away.name} {game.awayScore}{" "}
-                <span className="text-[#737373]">:</span> {game.homeScore}{" "}
-                {home.name}
-              </span>
-              <span className="text-sm text-[#737373]">
-                원정 {away.short} · 홈 {home.short}
-              </span>
+              <div className="flex flex-col gap-3">
+                {game.series && (
+                  <span className="text-sm font-bold">{game.series}</span>
+                )}
+                <span className="text-sm text-[#737373]">
+                  {month}월 {Number(game.date.slice(8))}일 · {game.time} ·{" "}
+                  {home.stadium}
+                </span>
+                <span className="text-lg font-bold">
+                  {away.name} {game.awayScore}{" "}
+                  <span className="text-[#737373]">:</span> {game.homeScore}{" "}
+                  {home.name}
+                </span>
+                <span className="text-sm text-[#737373]">
+                  원정 {away.short} · 홈 {home.short}
+                </span>
+              </div>
+              {/* 왼쪽은 응원팀, 오른쪽은 마주 보도록 좌우 반전한 상대팀 */}
+              <div className="ml-auto flex items-end gap-1">
+                <Image
+                  src={TEAM_IMAGES[mine.code]}
+                  alt={mine.name}
+                  sizes="80px"
+                  className="h-24 w-auto"
+                />
+                <Image
+                  src={TEAM_IMAGES[rival.code]}
+                  alt={rival.name}
+                  sizes="80px"
+                  className="h-24 w-auto -scale-x-100"
+                />
+              </div>
             </div>
           );
         })

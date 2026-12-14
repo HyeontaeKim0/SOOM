@@ -5,7 +5,7 @@ import type { Session } from "next-auth";
 import { signOut } from "next-auth/react";
 import { Drawer, Button, useOverlayState } from "@heroui/react";
 import { useRouter } from "next/navigation";
-import { Bell } from "lucide-react";
+import { Bell, Menu } from "lucide-react";
 
 import { getDisplayName } from "@/lib/utils/anonymousName";
 import type { NotificationItem } from "@/lib/types/NotificationData";
@@ -64,21 +64,16 @@ export default function MyProfile({ session }: { session: Session }) {
   return (
     <Drawer state={drawerState}>
       <Button
-        aria-label="프로필 메뉴"
+        aria-label="메뉴 열기"
         variant="secondary"
-        className="flex flex-col items-center bg-transparent px-2 h-auto min-h-0 py-1 gap-0.5"
+        className="relative bg-transparent px-2 h-auto min-h-0 py-1"
       >
-        <div className="flex items-center gap-2">
-          <ProfileAvatar team={session.user?.team} size={36} />
-          {/* <span className="hidden md:block text-sm font-semibold text-[#111111]">
-            {displayName}
-          </span> */}
-        </div>
+        <Menu className="w-6 h-6 text-[#111111]" />
         {unreadCount > 0 && (
           <span
             aria-hidden
-            className="w-2 h-2 relative top-[-35px] left-[14px] rounded-full bg-red-500 flex items-center justify-center"
-          ></span>
+            className="absolute top-0.5 right-1 w-2 h-2 rounded-full bg-red-500"
+          />
         )}
       </Button>
 
