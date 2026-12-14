@@ -3,6 +3,8 @@
 export type PublicAuthor = {
   displayName: string;
   role: "USER" | "ADMIN";
+  /** 프로필 이미지용 팀 코드. 글·댓글을 쓸 때의 팀이며, 관리자는 null */
+  team: string | null;
 };
 
 export type BoardPost = {

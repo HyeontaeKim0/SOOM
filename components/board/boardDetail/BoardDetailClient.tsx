@@ -4,8 +4,7 @@ import { useState, useEffect, KeyboardEvent } from "react";
 import { useRouter } from "next/navigation";
 import { BOARD_CATEGORY_LABELS } from "@/lib/utils/BoardCategories";
 import type { BoardPostDetail } from "@/lib/types/BoardData";
-import Image from "next/image";
-import DefaultProfile from "@/assets/login/DefaultImg.png";
+import ProfileAvatar from "@/components/team/ProfileAvatar";
 import { ToggleButton } from "@heroui/react";
 import DeleteConfirmModal, {
   useOverlayState,
@@ -220,13 +219,7 @@ export default function BoardDetailClient({
         {/* 작성자 정보 + 메타 */}
         <div className="flex items-center justify-between text-xs text-[#737373] border-b border-neutral-200 pb-5">
           <div className="flex items-center gap-2.5">
-            <Image
-              src={DefaultProfile}
-              alt="profile"
-              width={30}
-              height={30}
-              className="rounded-full"
-            />
+            <ProfileAvatar team={post.author.team} size={36} />
             <span className="font-semibold text-[#555555]">
               {post.author.displayName}
             </span>

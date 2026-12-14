@@ -1,6 +1,5 @@
-import Image from "next/image";
 import Link from "next/link";
-import DefaultImg from "@/assets/login/DefaultImg.png";
+import ProfileAvatar from "@/components/team/ProfileAvatar";
 import type { Role } from "@prisma/client";
 import { getDisplayName } from "@/lib/utils/anonymousName";
 import { findTeam } from "@/lib/utils/teams";
@@ -19,13 +18,7 @@ export default function Info({ userId, email, role, team }: ProfileInfoProps) {
     <section className="flex flex-col gap-4 rounded-2xl bg-white border border-neutral-200 shadow-sm px-6 py-6 w-full">
       <h2 className="text-sm font-semibold text-[#737373]">내 정보</h2>
       <div className="flex items-center gap-4">
-        <Image
-          src={DefaultImg}
-          alt="프로필"
-          width={56}
-          height={56}
-          className="rounded-full shrink-0"
-        />
+        <ProfileAvatar team={team} size={64} />
         <div className="flex flex-col gap-1 min-w-0">
           <span className="text-lg font-bold text-[#111111]">
             {displayName}

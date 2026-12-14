@@ -4,7 +4,6 @@ import { useEffect } from "react";
 import type { Session } from "next-auth";
 import { signOut } from "next-auth/react";
 import { Drawer, Button, useOverlayState } from "@heroui/react";
-import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { Bell } from "lucide-react";
 
@@ -15,7 +14,7 @@ import {
   useNotificationsQuery,
 } from "@/lib/queries/notifications";
 import NotificationList from "@/components/navBar/component/myProfile/notificationList/NotificationList";
-import DefaultImg from "@/assets/login/DefaultImg.png";
+import ProfileAvatar from "@/components/team/ProfileAvatar";
 
 import { MessageCircleMore } from "lucide-react";
 
@@ -70,13 +69,7 @@ export default function MyProfile({ session }: { session: Session }) {
         className="flex flex-col items-center bg-transparent px-2 h-auto min-h-0 py-1 gap-0.5"
       >
         <div className="flex items-center gap-2">
-          <Image
-            src={DefaultImg}
-            alt="profile"
-            width={30}
-            height={30}
-            className="rounded-full"
-          />
+          <ProfileAvatar team={session.user?.team} size={36} />
           {/* <span className="hidden md:block text-sm font-semibold text-[#111111]">
             {displayName}
           </span> */}
@@ -96,13 +89,7 @@ export default function MyProfile({ session }: { session: Session }) {
               <Drawer.CloseTrigger className="text-[#737373] hover:text-[#111111] transition-colors text-xl mt-3 mr-2" />
               <Drawer.Heading>
                 <div className="flex items-center gap-3 mt-3">
-                  <Image
-                    src={DefaultImg}
-                    alt="profile"
-                    width={40}
-                    height={40}
-                    className="rounded-full"
-                  />
+                  <ProfileAvatar team={session.user?.team} size={48} />
                   <div className="flex flex-col">
                     <span className="text-base font-bold text-[#111111]">
                       {displayName}

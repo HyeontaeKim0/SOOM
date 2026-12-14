@@ -22,6 +22,7 @@ export function toPublicAuthor(
       team,
     }),
     role: author.role,
+    team: author.role === "ADMIN" ? null : (team ?? null),
   };
 }
 

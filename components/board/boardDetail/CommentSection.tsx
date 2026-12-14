@@ -5,8 +5,7 @@ import { useRouter } from "next/navigation";
 import type { BoardComment } from "@/lib/types/BoardData";
 import SSOModal, { useOverlayState } from "@/components/auth/SSOModal";
 import DeleteConfirmModal from "@/components/common/DeleteConfirmModal";
-import DefaultProfile from "@/assets/login/DefaultImg.png";
-import Image from "next/image";
+import ProfileAvatar from "@/components/team/ProfileAvatar";
 import formatRelativeTime from "@/lib/utils/FormatRelativeTime";
 
 interface CommentSectionProps {
@@ -179,7 +178,7 @@ function CommentItem({
         {/* <Avatar size={depth === 0 ? 32 : 28} /> */}
         <div className="flex-1 flex  gap-3">
           <div>
-            <Image src={DefaultProfile} alt="profile" width={30} height={20} />
+            <ProfileAvatar team={comment.author.team} size={36} />
           </div>
           <div className="flex flex-col justify-between">
             <div className="flex items-center gap-1.5">

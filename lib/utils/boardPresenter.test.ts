@@ -27,12 +27,24 @@ describe("presentBoardPost", () => {
     expect(JSON.stringify(result)).not.toContain(AUTHOR_ID);
   });
 
-  it("표시 이름과 역할만 작성자 정보로 내려준다", () => {
+  it("표시 이름·역할·팀만 작성자 정보로 내려준다", () => {
     const result = presentBoardPost(rawPost);
 
-    expect(Object.keys(result.author).sort()).toEqual(["displayName", "role"]);
+    expect(Object.keys(result.author).sort()).toEqual([
+      "displayName",
+      "role",
+      "team",
+    ]);
     expect(result.author.displayName).toMatch(/^지나가는 숨숨 \d{4}$/);
     expect(result.author.role).toBe("USER");
+  });
+
+  it("글을 쓸 때의 팀을 내려주고, 관리자는 팀을 내려주지 않는다", () => {
+    const post = { ...rawPost, authorTeam: "kia" };
+    const admin = { id: AUTHOR_ID, role: "ADMIN" as const };
+
+    expect(presentBoardPost(post).author.team).toBe("kia");
+    expect(presentBoardPost({ ...post, author: admin }).author.team).toBeNull();
   });
 
   it("관리자는 '관리자'로 표시한다", () => {
