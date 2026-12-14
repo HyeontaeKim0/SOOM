@@ -1,0 +1,152 @@
+"use client";
+
+import { useState } from "react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
+import { getSampleGames } from "@/lib/games/sampleGames";
+import { findTeam, type TeamCode } from "@/lib/utils/teams";
+
+const WEEKDAYS = ["일", "월", "화", "수", "목", "금", "토"];
+
+export default function GameCalendar({
+  teamCode,
+  today,
+}: {
+  teamCode: TeamCode;
+  /** KST 기준 YYYY-MM-DD. 서버에서 받아 하이드레이션 불일치를 막는다. */
+  today: string;
+}) {
+  const [year, setYear] = useState(Number(today.slice(0, 4)));
+  const [month, setMonth] = useState(Number(today.slice(5, 7)));
+  const [selected, setSelected] = useState(today);
+
+  const games = getSampleGames(year, month).filter(
+    (game) => game.home === teamCode || game.away === teamCode,
+  );
+  const gameByDate = new Map(games.map((game) => [game.date, game]));
+
+  const prefix = `${year}-${String(month).padStart(2, "0")}`;
+  const firstWeekday = new Date(Date.UTC(year, month - 1, 1)).getUTCDay();
+  const days = new Date(Date.UTC(year, month, 0)).getUTCDate();
+
+  const move = (delta: number) => {
+    const next = new Date(Date.UTC(year, month - 1 + delta, 1));
+    setYear(next.getUTCFullYear());
+    setMonth(next.getUTCMonth() + 1);
+    setSelected("");
+  };
+
+  const game = gameByDate.get(selected);
+  const home = findTeam(game?.home);
+  const away = findTeam(game?.away);
+
+  return (
+    <div className="flex flex-col gap-4">
+      <div className="flex items-center justify-between">
+        <button
+          type="button"
+          onClick={() => move(-1)}
+          aria-label="이전 달"
+          className="p-2 cursor-pointer"
+        >
+          <ChevronLeft className="w-5 h-5" />
+        </button>
+        <span className="text-base font-bold">
+          {year}년 {month}월
+        </span>
+        <button
+          type="button"
+          onClick={() => move(1)}
+          aria-label="다음 달"
+          className="p-2 cursor-pointer"
+        >
+          <ChevronRight className="w-5 h-5" />
+        </button>
+      </div>
+
+      <div className="grid grid-cols-7 gap-px bg-[#e5e5e5] border border-[#e5e5e5]">
+        {WEEKDAYS.map((weekday) => (
+          <div
+            key={weekday}
+            className="bg-white py-2 text-center text-xs font-semibold text-[#737373]"
+          >
+            {weekday}
+          </div>
+        ))}
+        {Array.from({ length: firstWeekday }, (_, i) => (
+          <div key={`blank-${i}`} className="bg-white" />
+        ))}
+        {Array.from({ length: days }, (_, i) => {
+          const date = `${prefix}-${String(i + 1).padStart(2, "0")}`;
+          const dayGame = gameByDate.get(date);
+          const isHome = dayGame?.home === teamCode;
+          const opponent = findTeam(isHome ? dayGame?.away : dayGame?.home);
+
+          return (
+            <button
+              key={date}
+              type="button"
+              disabled={!dayGame}
+              onClick={() => setSelected(date)}
+              className={`flex flex-col items-center gap-1 bg-white min-h-16 py-1.5 ${
+                dayGame ? "cursor-pointer" : ""
+              } ${date === selected ? "outline-2 -outline-offset-2 outline-signature" : ""}`}
+            >
+              <span
+                className={`text-xs ${
+                  date === today
+                    ? "font-bold underline underline-offset-4"
+                    : date < today
+                      ? "text-[#a3a3a3]"
+                      : ""
+                }`}
+              >
+                {i + 1}
+              </span>
+              {opponent && (
+                <span
+                  className={`rounded-sm border px-1 text-[11px] font-bold leading-5 ${
+                    isHome
+                      ? "bg-signature text-white border-signature"
+                      : "bg-white text-[#111111] border-[#a3a3a3]"
+                  } ${date < today ? "opacity-40" : ""}`}
+                >
+                  {opponent.short}
+                </span>
+              )}
+            </button>
+          );
+        })}
+      </div>
+
+      <p className="text-xs text-[#737373]">검정은 홈 경기, 흰색은 원정 경기</p>
+
+      {game && home && away ? (
+        <div className="flex flex-col gap-3 rounded-lg border border-[#e5e5e5] p-4">
+          <span className="text-sm text-[#737373]">
+            {month}월 {Number(game.date.slice(8))}일 · {game.time} ·{" "}
+            {home.stadium}
+          </span>
+          <span className="text-lg font-bold">
+            {away.name} <span className="text-[#737373]">vs</span> {home.name}
+          </span>
+          {game.date >= today ? (
+            <a
+              href={home.ticketUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-sm bg-signature py-3 text-center text-sm font-bold text-white"
+            >
+              예매하기
+            </a>
+          ) : (
+            <span className="text-sm text-[#737373]">지난 경기예요.</span>
+          )}
+        </div>
+      ) : (
+        <p className="text-sm text-[#737373]">
+          경기를 누르면 예매 링크가 나와요.
+        </p>
+      )}
+    </div>
+  );
+}
