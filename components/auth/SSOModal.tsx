@@ -1,31 +1,20 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
 import { Modal, useOverlayState } from "@heroui/react";
 import type { UseOverlayStateReturn } from "@heroui/react";
 import { signIn } from "next-auth/react";
 import Image from "next/image";
-import { isInAppBrowser } from "@/lib/utils/inAppBrowser";
 
 import Logo from "@/assets/logo/SundayPpatta.png";
 
 export { useOverlayState };
 export type { UseOverlayStateReturn };
 
-const subscribeNoop = () => () => {};
-
 interface SSOModalProps {
   state: UseOverlayStateReturn;
 }
 
 export default function SSOModal({ state }: SSOModalProps) {
-  // 서버/하이드레이션 시에는 false, 클라이언트에서만 UA로 판별
-  const inAppBrowser = useSyncExternalStore(
-    subscribeNoop,
-    () => isInAppBrowser(navigator.userAgent),
-    () => false,
-  );
-
   const handleGoogleSignIn = () => {
     signIn("google", { callbackUrl: "/board" });
   };
@@ -49,12 +38,6 @@ export default function SSOModal({ state }: SSOModalProps) {
                 <p className="text-sm text-[#737373]">
                   SUNDAY PPATTA를 이용하려면 먼저 로그인해 주세요.
                 </p>
-                {inAppBrowser && (
-                  <p className="mt-2 text-xs leading-relaxed text-[#737373]">
-                    어플 내부 브라우저에서는 Google 로그인이 차단될 수 있어요.
-                    외부 브라우저에서 열어주세요.
-                  </p>
-                )}
               </div>
 
               <button

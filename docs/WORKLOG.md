@@ -8,6 +8,12 @@
 ---
 
 <<<<<<< Updated upstream
+## 2026-12-14 · 인앱 브라우저 로그인 안내 제거
+
+- **왜**: 안내 문구가 더 필요 없다는 요청.
+- **무엇을** (커밋 전, 브랜치 `main`): `InAppBrowserNotice` 컴포넌트와 `app/layout.tsx`의 사용 삭제. 로그인 창의 같은 안내와 남은 판별 코드도 삭제. 판별 함수(`lib/utils/inAppBrowser.ts`)는 유지.
+- **검증**: `npm run typecheck` / `npm run lint` / `npm test` 실행.
+
 ## 2026-12-14 · 상단 메뉴 버튼을 햄버거 아이콘으로
 
 - **왜**: 상단 오른쪽 메뉴를 여는 버튼을 프로필 그림 대신 햄버거 모양으로.
