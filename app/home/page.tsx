@@ -35,7 +35,7 @@ export default async function HomePage() {
               </Link>
             </div>
             <p className="rounded-sm bg-[#f5f5f5] px-3 py-2 text-sm font-semibold">
-              지금 보이는 일정은 화면 확인용 샘플이에요. 실제 경기 일정이 아니에요.
+              지금 보이는 일정은 화면 확인용 샘플
             </p>
             <GameCalendar
               key={team.code}
