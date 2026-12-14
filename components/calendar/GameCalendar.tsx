@@ -118,8 +118,6 @@ export default function GameCalendar({
         })}
       </div>
 
-      <p className="text-xs text-[#737373]">검정은 홈 경기, 흰색은 원정 경기</p>
-
       {game && home && away ? (
         <div className="flex flex-col gap-3 rounded-lg border border-[#e5e5e5] p-4">
           <span className="text-sm text-[#737373]">

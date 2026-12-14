@@ -1,9 +1,11 @@
 "use client";
 
 import { useState, useTransition } from "react";
+import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useSession } from "next-auth/react";
 import { saveTeam } from "@/app/team/actions";
+import { TEAM_IMAGES } from "@/components/team/teamImages";
 import { TEAMS } from "@/lib/utils/teams";
 
 export default function TeamPicker({
@@ -40,14 +42,29 @@ export default function TeamPicker({
             key={team.code}
             type="button"
             disabled={isPending}
+            aria-pressed={selected === team.code}
             onClick={() => handleSelect(team.code)}
-            className={`h-14 rounded-lg border text-sm font-bold transition-colors cursor-pointer disabled:opacity-50 ${
+            className={`flex flex-col items-center overflow-hidden rounded-lg border-2 bg-white transition-colors cursor-pointer disabled:opacity-50 ${
               selected === team.code
-                ? "bg-signature text-white border-signature"
-                : "bg-white text-[#111111] border-[#d4d4d4] hover:border-signature"
+                ? "border-signature"
+                : "border-[#d4d4d4] hover:border-signature"
             }`}
           >
-            {team.name}
+            <Image
+              src={TEAM_IMAGES[team.code]}
+              alt=""
+              sizes="120px"
+              className="h-32 w-auto pt-2"
+            />
+            <span
+              className={`w-full py-2 text-sm font-bold ${
+                selected === team.code
+                  ? "bg-signature text-white"
+                  : "text-[#111111]"
+              }`}
+            >
+              {team.name}
+            </span>
           </button>
         ))}
       </div>
