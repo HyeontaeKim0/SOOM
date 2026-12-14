@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import { getSampleGames } from "@/lib/games/sampleGames";
+import { getGames, LAST_GAME_DATE } from "@/lib/games/games";
 import { findTeam, type TeamCode } from "@/lib/utils/teams";
 
 const WEEKDAYS = ["일", "월", "화", "수", "목", "금", "토"];
@@ -15,14 +15,19 @@ export default function GameCalendar({
   /** KST 기준 YYYY-MM-DD. 서버에서 받아 하이드레이션 불일치를 막는다. */
   today: string;
 }) {
-  const [year, setYear] = useState(Number(today.slice(0, 4)));
-  const [month, setMonth] = useState(Number(today.slice(5, 7)));
-  const [selected, setSelected] = useState(today);
+  const start = today > LAST_GAME_DATE ? LAST_GAME_DATE : today;
+  const [year, setYear] = useState(Number(start.slice(0, 4)));
+  const [month, setMonth] = useState(Number(start.slice(5, 7)));
+  const [selected, setSelected] = useState(start);
 
-  const games = getSampleGames(year, month).filter(
+  const games = getGames(year, month).filter(
     (game) => game.home === teamCode || game.away === teamCode,
   );
-  const gameByDate = new Map(games.map((game) => [game.date, game]));
+  // 더블헤더는 하루에 두 경기다.
+  const gamesByDate = new Map<string, typeof games>();
+  for (const game of games) {
+    gamesByDate.set(game.date, [...(gamesByDate.get(game.date) ?? []), game]);
+  }
 
   const prefix = `${year}-${String(month).padStart(2, "0")}`;
   const firstWeekday = new Date(Date.UTC(year, month - 1, 1)).getUTCDay();
@@ -35,9 +40,7 @@ export default function GameCalendar({
     setSelected("");
   };
 
-  const game = gameByDate.get(selected);
-  const home = findTeam(game?.home);
-  const away = findTeam(game?.away);
+  const selectedGames = gamesByDate.get(selected) ?? [];
 
   return (
     <div className="flex flex-col gap-4">
@@ -77,7 +80,7 @@ export default function GameCalendar({
         ))}
         {Array.from({ length: days }, (_, i) => {
           const date = `${prefix}-${String(i + 1).padStart(2, "0")}`;
-          const dayGame = gameByDate.get(date);
+          const dayGame = gamesByDate.get(date)?.[0];
           const isHome = dayGame?.home === teamCode;
           const opponent = findTeam(isHome ? dayGame?.away : dayGame?.home);
 
@@ -118,28 +121,39 @@ export default function GameCalendar({
         })}
       </div>
 
-      {game && home && away ? (
-        <div className="flex flex-col gap-3 rounded-lg border border-[#e5e5e5] p-4">
-          <span className="text-sm text-[#737373]">
-            {month}월 {Number(game.date.slice(8))}일 · {game.time} ·{" "}
-            {home.stadium}
-          </span>
-          <span className="text-lg font-bold">
-            {away.name} <span className="text-[#737373]">vs</span> {home.name}
-          </span>
-          {game.date >= today ? (
-            <a
-              href={home.ticketUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="rounded-sm bg-signature py-3 text-center text-sm font-bold text-white"
+      {selectedGames.length > 0 ? (
+        selectedGames.map((game) => {
+          const home = findTeam(game.home)!;
+          const away = findTeam(game.away)!;
+
+          return (
+            <div
+              key={game.id}
+              className="flex flex-col gap-3 rounded-lg border border-[#e5e5e5] p-4"
             >
-              예매하기
-            </a>
-          ) : (
-            <span className="text-sm text-[#737373]">지난 경기예요.</span>
-          )}
-        </div>
+              <span className="text-sm text-[#737373]">
+                {month}월 {Number(game.date.slice(8))}일 · {game.time} ·{" "}
+                {home.stadium}
+              </span>
+              <span className="text-lg font-bold">
+                {away.name} <span className="text-[#737373]">vs</span>{" "}
+                {home.name}
+              </span>
+              {game.date >= today ? (
+                <a
+                  href={home.ticketUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="rounded-sm bg-signature py-3 text-center text-sm font-bold text-white"
+                >
+                  예매하기
+                </a>
+              ) : (
+                <span className="text-sm text-[#737373]">지난 경기예요.</span>
+              )}
+            </div>
+          );
+        })
       ) : (
         <p className="text-sm text-[#737373]">
           경기를 누르면 예매 링크가 나와요.
