@@ -35,7 +35,7 @@ export default async function HomePage() {
               </Link>
             </div>
             <p className="rounded-sm bg-[#f5f5f5] px-3 py-2 text-sm font-semibold">
-              2026 시즌 지난 일정이에요. 2027 일정은 발표 후 올릴게요.
+              2026 시즌(포스트시즌 포함) 지난 일정이에요. 2027 일정은 발표 후 올릴게요.
             </p>
             <GameCalendar
               key={team.code}

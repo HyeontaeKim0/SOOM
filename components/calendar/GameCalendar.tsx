@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import { getGames, LAST_GAME_DATE } from "@/lib/games/games";
+import { getGames, getResult, getLastGameDate } from "@/lib/games/games";
 import { findTeam, type TeamCode } from "@/lib/utils/teams";
 
 const WEEKDAYS = ["일", "월", "화", "수", "목", "금", "토"];
@@ -15,7 +15,8 @@ export default function GameCalendar({
   /** KST 기준 YYYY-MM-DD. 서버에서 받아 하이드레이션 불일치를 막는다. */
   today: string;
 }) {
-  const start = today > LAST_GAME_DATE ? LAST_GAME_DATE : today;
+  const lastDate = getLastGameDate(teamCode);
+  const start = today > lastDate ? lastDate : today;
   const [year, setYear] = useState(Number(start.slice(0, 4)));
   const [month, setMonth] = useState(Number(start.slice(5, 7)));
   const [selected, setSelected] = useState(start);
@@ -111,11 +112,26 @@ export default function GameCalendar({
                     isHome
                       ? "bg-signature text-white border-signature"
                       : "bg-white text-[#111111] border-[#a3a3a3]"
-                  } ${date < today ? "opacity-40" : ""}`}
+                  }`}
                 >
                   {opponent.short}
                 </span>
               )}
+              {gamesByDate.get(date)?.map((g) => {
+                const result = getResult(g, teamCode);
+                return (
+                  <span
+                    key={g.id}
+                    className={`text-[11px] leading-none ${
+                      result === "승"
+                        ? "font-bold text-[#111111]"
+                        : "text-[#a3a3a3]"
+                    }`}
+                  >
+                    {result}
+                  </span>
+                );
+              })}
             </button>
           );
         })}
@@ -131,32 +147,27 @@ export default function GameCalendar({
               key={game.id}
               className="flex flex-col gap-3 rounded-lg border border-[#e5e5e5] p-4"
             >
+              {game.series && (
+                <span className="text-sm font-bold">{game.series}</span>
+              )}
               <span className="text-sm text-[#737373]">
                 {month}월 {Number(game.date.slice(8))}일 · {game.time} ·{" "}
                 {home.stadium}
               </span>
               <span className="text-lg font-bold">
-                {away.name} <span className="text-[#737373]">vs</span>{" "}
+                {away.name} {game.awayScore}{" "}
+                <span className="text-[#737373]">:</span> {game.homeScore}{" "}
                 {home.name}
               </span>
-              {game.date >= today ? (
-                <a
-                  href={home.ticketUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="rounded-sm bg-signature py-3 text-center text-sm font-bold text-white"
-                >
-                  예매하기
-                </a>
-              ) : (
-                <span className="text-sm text-[#737373]">지난 경기예요.</span>
-              )}
+              <span className="text-sm text-[#737373]">
+                원정 {away.short} · 홈 {home.short}
+              </span>
             </div>
           );
         })
       ) : (
         <p className="text-sm text-[#737373]">
-          경기를 누르면 예매 링크가 나와요.
+          경기를 누르면 점수가 나와요.
         </p>
       )}
     </div>
