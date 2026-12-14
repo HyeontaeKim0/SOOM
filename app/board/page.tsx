@@ -19,7 +19,7 @@ import { requireTeamUser } from "@/lib/auth/requireTeamUser";
 export const metadata: Metadata = {
   title: "커뮤니티",
   description:
-    "자유, 질문, 후기, 정보를 나누는 야구 커뮤니티입니다.",
+    "경기토크, 직관후기, 직관메이트를 나누는 야구 커뮤니티입니다.",
   alternates: {
     canonical: "/board",
   },

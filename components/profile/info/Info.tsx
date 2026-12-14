@@ -27,7 +27,7 @@ export default function Info({ userId, email, role, team }: ProfileInfoProps) {
             {email ?? "이메일 정보 없음"}
           </span>
           <span className="text-sm text-[#333333]">
-            응원팀 {findTeam(team)?.name ?? "미선택"} ·{" "}
+            응원팀 : {findTeam(team)?.name ?? "미선택"} ·{" "}
             <Link href="/team?next=/profile" className="underline">
               {team ? "변경" : "선택"}
             </Link>

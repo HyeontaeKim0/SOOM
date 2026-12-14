@@ -1,16 +1,9 @@
 import Link from "next/link";
 import { getAdminPosts } from "@/lib/admin/adminService";
+import { BOARD_CATEGORY_LABELS } from "@/lib/utils/BoardCategories";
 import { DeleteButton } from "../users/UserActions";
 
 export const dynamic = "force-dynamic";
-
-const CATEGORIES: Record<string, string> = {
-  notice: "공지",
-  free: "자유",
-  question: "질문",
-  review: "후기",
-  info: "정보",
-};
 
 export default async function AdminPostsPage({
   searchParams,
@@ -48,7 +41,7 @@ export default async function AdminPostsPage({
         >
           전체
         </a>
-        {Object.entries(CATEGORIES).map(([key, label]) => (
+        {Object.entries(BOARD_CATEGORY_LABELS).map(([key, label]) => (
           <a
             key={key}
             href={`/admin/posts?category=${key}`}
@@ -98,7 +91,7 @@ export default async function AdminPostsPage({
                           : "bg-neutral-100 text-neutral-500"
                       }`}
                     >
-                      {CATEGORIES[post.category] ?? post.category}
+                      {BOARD_CATEGORY_LABELS[post.category] ?? post.category}
                     </span>
                   </td>
                   <td className="px-4 py-3 text-xs text-neutral-400">

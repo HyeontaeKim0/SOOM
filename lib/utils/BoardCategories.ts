@@ -1,9 +1,12 @@
+// key는 DB에 저장되므로 바꾸지 않는다. 순서대로 글쓰기 화면에 보인다.
 export const BOARD_CATEGORY_LABELS: Record<string, string> = {
   notice: "공지",
   free: "자유",
+  game: "경기토크",
+  review: "직관후기",
+  mate: "직관메이트",
   question: "질문",
-  review: "후기",
-  info: "정보",
+  info: "직관꿀팁",
 };
 
 export const BOARD_CATEGORIES = Object.keys(BOARD_CATEGORY_LABELS);
