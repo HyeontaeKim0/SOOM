@@ -149,9 +149,9 @@ export default function GameCalendar({
           return (
             <div
               key={game.id}
-              className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-[#e5e5e5] p-4"
+              className="flex items-center justify-between gap-3 rounded-lg border border-[#e5e5e5] p-4"
             >
-              <div className="flex flex-col gap-3">
+              <div className="flex min-w-0 flex-col gap-3">
                 {game.series && (
                   <span className="text-sm font-bold">{game.series}</span>
                 )}
@@ -160,27 +160,31 @@ export default function GameCalendar({
                   {home.stadium}
                 </span>
                 <span className="text-lg font-bold">
-                  {away.name} {game.awayScore}{" "}
-                  <span className="text-[#737373]">:</span> {game.homeScore}{" "}
-                  {home.name}
+                  {/* 좁은 화면에서는 캐릭터와 한 줄에 들어가도록 짧은 이름을 쓴다. */}
+                  <span className="sm:hidden">{away.short}</span>
+                  <span className="hidden sm:inline">{away.name}</span>{" "}
+                  {game.awayScore} <span className="text-[#737373]">:</span>{" "}
+                  {game.homeScore}{" "}
+                  <span className="sm:hidden">{home.short}</span>
+                  <span className="hidden sm:inline">{home.name}</span>
                 </span>
                 <span className="text-sm text-[#737373]">
                   원정 {away.short} · 홈 {home.short}
                 </span>
               </div>
               {/* 왼쪽은 응원팀, 오른쪽은 마주 보도록 좌우 반전한 상대팀 */}
-              <div className="ml-auto flex items-end gap-1">
+              <div className="flex shrink-0 items-end gap-1">
                 <Image
                   src={TEAM_IMAGES[mine.code]}
                   alt={mine.name}
                   sizes="80px"
-                  className="h-24 w-auto"
+                  className="h-20 w-auto sm:h-24"
                 />
                 <Image
                   src={TEAM_IMAGES[rival.code]}
                   alt={rival.name}
                   sizes="80px"
-                  className="h-24 w-auto -scale-x-100"
+                  className="h-20 w-auto -scale-x-100 sm:h-24"
                 />
               </div>
             </div>
