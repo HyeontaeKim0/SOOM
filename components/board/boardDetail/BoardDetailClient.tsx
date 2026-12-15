@@ -12,20 +12,13 @@ import DeleteConfirmModal, {
 import PostImagePicker from "@/components/board/PostImagePicker";
 import PostImageGallery from "@/components/board/PostImageGallery";
 import { useAuthGate } from "@/components/board/useAuthGate";
+import formatDate from "@/lib/utils/formatDate";
 
 interface BoardDetailClientProps {
   post: BoardPostDetail;
   currentUserId?: string;
   hasTeam?: boolean;
   isLiked?: boolean;
-}
-
-function formatDate(date: Date | string) {
-  return new Date(date).toLocaleDateString("ko-KR", {
-    year: "numeric",
-    month: "2-digit",
-    day: "2-digit",
-  });
 }
 
 export default function BoardDetailClient({
