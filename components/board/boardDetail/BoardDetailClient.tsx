@@ -11,10 +11,12 @@ import DeleteConfirmModal, {
 } from "@/components/common/DeleteConfirmModal";
 import PostImagePicker from "@/components/board/PostImagePicker";
 import PostImageGallery from "@/components/board/PostImageGallery";
+import { useAuthGate } from "@/components/board/useAuthGate";
 
 interface BoardDetailClientProps {
   post: BoardPostDetail;
   currentUserId?: string;
+  hasTeam?: boolean;
   isLiked?: boolean;
 }
 
@@ -29,9 +31,11 @@ function formatDate(date: Date | string) {
 export default function BoardDetailClient({
   post,
   currentUserId,
+  hasTeam = false,
   isLiked: initialIsLiked = false,
 }: BoardDetailClientProps) {
   const router = useRouter();
+  const { ensure, loginModal } = useAuthGate({ currentUserId, hasTeam });
   const deleteModalState = useOverlayState();
   const isAuthor = post.isMine;
 
@@ -122,10 +126,7 @@ export default function BoardDetailClient({
   };
 
   const handleToggleLike = async () => {
-    if (!currentUserId) {
-      alert("로그인이 필요합니다.");
-      return;
-    }
+    if (!ensure()) return;
     if (isLikePending) return;
 
     setIsLikePending(true);
@@ -401,6 +402,7 @@ export default function BoardDetailClient({
         isPending={isDeleting}
         onConfirm={handleDelete}
       />
+      {loginModal}
     </article>
   );
 }

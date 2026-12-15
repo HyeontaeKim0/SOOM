@@ -14,7 +14,6 @@ import {
 } from "@/lib/services/boardService";
 import { presentBoardPosts } from "@/lib/utils/boardPresenter";
 import type { Metadata } from "next";
-import { requireTeamUser } from "@/lib/auth/requireTeamUser";
 
 export const metadata: Metadata = {
   title: "커뮤니티",
@@ -30,7 +29,6 @@ export default async function BoardPage({
 }: {
   searchParams: Promise<{ category?: string }>;
 }) {
-  await requireTeamUser();
   const { category } = await searchParams;
 
   const [rawPosts, rawHotPosts] = await Promise.all([

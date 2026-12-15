@@ -23,6 +23,13 @@ export async function POST(
     return NextResponse.json({ error: "로그인이 필요합니다." }, { status: 401 });
   }
 
+  if (!session.user.team) {
+    return NextResponse.json(
+      { error: "응원팀을 먼저 골라주세요." },
+      { status: 403 },
+    );
+  }
+
   const { id: postId } = await params;
 
   try {

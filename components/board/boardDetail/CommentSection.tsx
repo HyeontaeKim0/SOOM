@@ -3,7 +3,8 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import type { BoardComment } from "@/lib/types/BoardData";
-import SSOModal, { useOverlayState } from "@/components/auth/SSOModal";
+import { useOverlayState } from "@/components/auth/SSOModal";
+import { useAuthGate } from "@/components/board/useAuthGate";
 import DeleteConfirmModal from "@/components/common/DeleteConfirmModal";
 import ProfileAvatar from "@/components/team/ProfileAvatar";
 import formatRelativeTime from "@/lib/utils/FormatRelativeTime";
@@ -12,6 +13,7 @@ interface CommentSectionProps {
   postId: string;
   comments: BoardComment[];
   currentUserId?: string;
+  hasTeam?: boolean;
 }
 
 function ReplyForm({
@@ -89,6 +91,7 @@ function CommentItem({
   comment,
   postId,
   currentUserId,
+  ensureAuth,
   depth,
   onDelete,
   onReplyAdded,
@@ -97,6 +100,8 @@ function CommentItem({
   comment: BoardComment;
   postId: string;
   currentUserId?: string;
+  /** false면 로그인 창을 띄웠거나 팀 선택으로 보낸 것이다. */
+  ensureAuth: () => boolean;
   depth: number;
   onDelete: (id: string) => void;
   onReplyAdded: (parentId: string, newReply: BoardComment) => void;
@@ -117,7 +122,7 @@ function CommentItem({
   const [isLikePending, setIsLikePending] = useState(false);
 
   const handleToggleLike = async () => {
-    if (!currentUserId) return;
+    if (!ensureAuth()) return;
     if (isLikePending) return;
 
     setIsLikePending(true);
@@ -200,9 +205,13 @@ function CommentItem({
             </span>
             <div className="flex items-center gap-2 mt-1">
               {/* 답글 버튼 - depth 0, 1만 가능 */}
-              {currentUserId && depth < 2 && (
+              {depth < 2 && (
                 <button
-                  onClick={() => setShowReplyForm((v) => !v)}
+                  onClick={() => {
+                    if (showReplyForm || ensureAuth()) {
+                      setShowReplyForm((v) => !v);
+                    }
+                  }}
                   className="text-xs text-[#737373] hover:text-signature transition-colors"
                 >
                   {showReplyForm ? "취소" : "답글"}
@@ -223,11 +232,11 @@ function CommentItem({
         <button
           type="button"
           onClick={handleToggleLike}
-          disabled={!currentUserId || isLikePending}
+          disabled={isLikePending}
           className={`items-center gap-1 text-xs transition-colors disabled:cursor-default ${
             isLiked
               ? "text-red-500"
-              : "text-[#737373] hover:text-red-400 disabled:hover:text-[#737373]"
+              : "text-[#737373] hover:text-red-400"
           }`}
           aria-label={isLiked ? "좋아요 취소" : "좋아요"}
         >
@@ -266,6 +275,7 @@ function CommentItem({
               comment={reply}
               postId={postId}
               currentUserId={currentUserId}
+              ensureAuth={ensureAuth}
               depth={depth + 1}
               onDelete={onDelete}
               onReplyAdded={onReplyAdded}
@@ -340,9 +350,10 @@ export default function CommentSection({
   postId,
   comments: initialComments,
   currentUserId,
+  hasTeam = false,
 }: CommentSectionProps) {
   const router = useRouter();
-  const loginModalState = useOverlayState();
+  const { ensure, loginModal } = useAuthGate({ currentUserId, hasTeam });
   const [comments, setComments] = useState<BoardComment[]>(initialComments);
   const [content, setContent] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -429,7 +440,7 @@ export default function CommentSection({
       </div>
 
       {/* 루트 댓글 입력 */}
-      {currentUserId ? (
+      {currentUserId && hasTeam ? (
         <div className="flex flex-col gap-2 bg-[#fafafa] rounded-xl border border-[#e5e5e5] p-4">
           <textarea
             value={content}
@@ -453,17 +464,19 @@ export default function CommentSection({
       ) : (
         <div className="flex flex-col items-center gap-3 py-5 bg-[#fafafa] rounded-xl border border-[#e5e5e5]">
           <p className="text-sm text-[#a3a3a3]">
-            댓글을 작성하려면 로그인이 필요합니다.
+            {currentUserId
+              ? "댓글을 쓰려면 응원팀을 먼저 골라주세요."
+              : "댓글을 작성하려면 로그인이 필요합니다."}
           </p>
           <button
-            onClick={() => loginModalState.open()}
+            onClick={ensure}
             className="cursor-pointer px-5 py-1.5 rounded-lg text-sm font-semibold bg-[#111111] text-white hover:bg-[#333333] transition-colors"
           >
-            시작하기
+            {currentUserId ? "응원팀 고르기" : "시작하기"}
           </button>
         </div>
       )}
-      <SSOModal state={loginModalState} />
+      {loginModal}
 
       {/* 댓글 목록 */}
       {comments.length === 0 ? (
@@ -478,6 +491,7 @@ export default function CommentSection({
               comment={comment}
               postId={postId}
               currentUserId={currentUserId}
+              ensureAuth={ensure}
               depth={0}
               onDelete={handleDelete}
               onReplyAdded={handleReplyAdded}

@@ -16,7 +16,9 @@ interface SSOModalProps {
 
 export default function SSOModal({ state }: SSOModalProps) {
   const handleGoogleSignIn = () => {
-    signIn("google", { callbackUrl: "/board" });
+    signIn("google", {
+      callbackUrl: window.location.pathname + window.location.search,
+    });
   };
 
   return (

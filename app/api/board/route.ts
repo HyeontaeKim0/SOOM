@@ -43,6 +43,13 @@ export async function POST(request: Request) {
     );
   }
 
+  if (!session.user.team) {
+    return NextResponse.json(
+      { error: "응원팀을 먼저 골라주세요." },
+      { status: 403 },
+    );
+  }
+
   try {
     const body = (await request.json()) as CreateBoardPostRequest;
 

@@ -14,14 +14,12 @@ import CommentSection from "@/components/board/boardDetail/CommentSection";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { requireTeamUser } from "@/lib/auth/requireTeamUser";
 
 export async function generateMetadata({
   params,
 }: {
   params: Promise<{ id: string }>;
 }): Promise<Metadata> {
-  await requireTeamUser();
   const { id } = await params;
   const post = await getBoardPostById(id);
 
@@ -50,7 +48,6 @@ export default async function BoardDetailPage({
 }: {
   params: Promise<{ id: string }>;
 }) {
-  await requireTeamUser();
   const { id } = await params;
   const [post, session] = await Promise.all([getBoardPostById(id), auth()]);
 
@@ -98,6 +95,7 @@ export default async function BoardDetailPage({
         <BoardDetailClient
           post={{ ...publicPost, comments }}
           currentUserId={currentUserId}
+          hasTeam={Boolean(session?.user?.team)}
           isLiked={isLiked}
         />
 
@@ -107,6 +105,7 @@ export default async function BoardDetailPage({
             postId={post.id}
             comments={comments}
             currentUserId={currentUserId}
+            hasTeam={Boolean(session?.user?.team)}
           />
         </div>
       </div>
