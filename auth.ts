@@ -24,13 +24,14 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
         if (user.id) token.id = user.id;
         token.role = user.role;
       }
-      // 응원팀은 바뀔 수 있으므로 토큰에 굳히지 않고 매번 DB 값을 읽는다.
+      // 응원팀과 역할은 바뀔 수 있으므로 토큰에 굳히지 않고 매번 DB 값을 읽는다.
       if (token.id) {
         const row = await prisma.user.findUnique({
           where: { id: token.id },
-          select: { team: true },
+          select: { team: true, role: true },
         });
         token.team = row?.team ?? null;
+        if (row) token.role = row.role;
       }
       return token;
     },

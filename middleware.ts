@@ -3,9 +3,12 @@ import { getToken } from "next-auth/jwt";
 
 export async function middleware(req: NextRequest) {
   if (req.nextUrl.pathname.startsWith("/admin")) {
+    // HTTPS(배포)에서는 쿠키 이름이 "__Secure-" 접두사로 시작한다. 지정하지 않으면
+    // 일반 이름만 찾아서 관리자도 항상 비로그인으로 판단된다.
     const token = await getToken({
       req,
       secret: process.env.AUTH_SECRET,
+      secureCookie: req.nextUrl.protocol === "https:",
     });
 
     if (!token || token.role !== "ADMIN") {
