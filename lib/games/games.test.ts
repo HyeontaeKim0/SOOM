@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { GAMES, getGames, getLastGameDate, getResult, getStartDate, getDaysUntilOpening } from "@/lib/games/games";
+import { GAMES, getGames, getLastGameDate, getResult, getStartDate, getNextGame } from "@/lib/games/games";
 import { TEAMS } from "@/lib/utils/teams";
 
 describe("시즌 일정", () => {
@@ -53,10 +53,21 @@ describe("시즌 일정", () => {
     expect(getStartDate("lg", "2027-12-01")).toBe("2027-08-29");
   });
 
-  it("개막전까지 남은 날을 센다", () => {
-    expect(getDaysUntilOpening("2026-12-19")).toBe(91);
-    expect(getDaysUntilOpening("2027-03-20")).toBe(0);
-    expect(getDaysUntilOpening("2027-03-21")).toBeNull();
+  it("팀의 다음 경기와 남은 날을 센다", () => {
+    const first = getNextGame("kia", "2026-12-19")!;
+    expect(first.game.date).toBe("2027-03-20");
+    expect(first.game.home).toBe("kia");
+    expect(first.daysLeft).toBe(91);
+    expect(first.isOpening).toBe(true);
+
+    const today = getNextGame("kia", "2027-03-20")!;
+    expect(today.daysLeft).toBe(0);
+
+    const second = getNextGame("kia", "2027-03-22")!;
+    expect(second.game.date).toBe("2027-03-23");
+    expect(second.isOpening).toBe(false);
+
+    expect(getNextGame("kia", "2027-09-01")).toBeNull();
   });
 
   it("2026 팀마다 마지막 경기 날이 다르다", () => {

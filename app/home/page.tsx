@@ -5,7 +5,8 @@ import { auth } from "@/auth";
 import GameCalendar from "@/components/calendar/GameCalendar";
 import TeamPicker from "@/components/team/TeamPicker";
 import { getTodayKST } from "@/lib/utils/kstDate";
-import { getDaysUntilOpening } from "@/lib/games/games";
+import NextGameCard from "@/components/calendar/NextGameCard";
+import { getNextGame } from "@/lib/games/games";
 import { findTeam, TEAM_COOKIE } from "@/lib/utils/teams";
 
 export const metadata: Metadata = {
@@ -18,7 +19,6 @@ export const metadata: Metadata = {
 // 메인 탭. 비로그인도 사용할 수 있으므로 로그인 검사를 하지 않는다.
 export default async function HomePage() {
   const today = getTodayKST().toISOString().slice(0, 10);
-  const daysUntilOpening = getDaysUntilOpening(today);
   const session = await auth();
   const team = findTeam(
     session?.user?.team ?? (await cookies()).get(TEAM_COOKIE)?.value,
@@ -37,16 +37,10 @@ export default async function HomePage() {
                 팀 변경
               </Link>
             </div>
-            {daysUntilOpening !== null && (
-              <p className="flex items-baseline justify-between rounded-sm bg-[#f5f5f5] px-3 py-3 text-black ">
-                <span className="text-sm font-semibold">
-                  2027 개막전(3월 20일)까지
-                </span>
-                <span className="text-xl font-bold">
-                  {daysUntilOpening === 0 ? "D-DAY" : `D-${daysUntilOpening}`}
-                </span>
-              </p>
-            )}
+            <NextGameCard
+              teamCode={team.code}
+              next={getNextGame(team.code, today)}
+            />
             {/* <p className="rounded-sm bg-[#f5f5f5] px-3 py-2 text-sm font-semibold">
               2027 일정은 8월 29일까지(팀당 135경기)만 발표됐어요. 나머지와 경기 시간은 발표되면 올릴게요.
             </p> */}

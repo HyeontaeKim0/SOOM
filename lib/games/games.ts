@@ -80,10 +80,29 @@ export function getResult(game: Game, team: TeamCode): "승" | "무" | "패" | n
   return diff > 0 ? "승" : diff < 0 ? "패" : "무";
 }
 
-/** 개막전까지 남은 날. 개막일 당일은 0, 개막 뒤에는 null. today는 KST YYYY-MM-DD. */
-export function getDaysUntilOpening(today: string): number | null {
-  const opening = upcoming[0]?.date;
-  if (!opening || today > opening) return null;
-  const day = (s: string) => Date.parse(`${s}T00:00:00Z`);
-  return Math.round((day(opening) - day(today)) / 86_400_000);
+function daysBetween(from: string, to: string): number {
+  const day = (d: string) => Date.parse(`${d}T00:00:00Z`);
+  return Math.round((day(to) - day(from)) / 86_400_000);
+}
+
+/**
+ * 팀의 다음 경기(오늘 포함)와 남은 날. 점수가 없는 경기만 센다.
+ * 편성된 경기가 모두 끝났으면 null. today는 KST YYYY-MM-DD.
+ */
+export function getNextGame(
+  team: TeamCode,
+  today: string,
+): { game: Game; daysLeft: number; isOpening: boolean } | null {
+  const game = GAMES.find(
+    (g) =>
+      g.date >= today &&
+      g.homeScore === null &&
+      (g.home === team || g.away === team),
+  );
+  if (!game) return null;
+  return {
+    game,
+    daysLeft: daysBetween(today, game.date),
+    isOpening: game.date === upcoming[0]?.date,
+  };
 }
