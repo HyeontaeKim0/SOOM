@@ -4,7 +4,7 @@ import { useState } from "react";
 import Image from "next/image";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { TEAM_IMAGES } from "@/components/team/teamImages";
-import { getGames, getResult, getLastGameDate } from "@/lib/games/games";
+import { getGames, getResult, getStartDate } from "@/lib/games/games";
 import { findTeam, type TeamCode } from "@/lib/utils/teams";
 
 const WEEKDAYS = ["일", "월", "화", "수", "목", "금", "토"];
@@ -17,8 +17,7 @@ export default function GameCalendar({
   /** KST 기준 YYYY-MM-DD. 서버에서 받아 하이드레이션 불일치를 막는다. */
   today: string;
 }) {
-  const lastDate = getLastGameDate(teamCode);
-  const start = today > lastDate ? lastDate : today;
+  const start = getStartDate(teamCode, today);
   const [year, setYear] = useState(Number(start.slice(0, 4)));
   const [month, setMonth] = useState(Number(start.slice(5, 7)));
   const [selected, setSelected] = useState(start);
@@ -33,7 +32,11 @@ export default function GameCalendar({
   }
 
   const record = { 승: 0, 무: 0, 패: 0 };
-  for (const g of games) record[getResult(g, teamCode)]++;
+  for (const g of games) {
+    const result = getResult(g, teamCode);
+    if (result) record[result]++;
+  }
+  const hasResults = record.승 + record.무 + record.패 > 0;
 
   const prefix = `${year}-${String(month).padStart(2, "0")}`;
   const firstWeekday = new Date(Date.UTC(year, month - 1, 1)).getUTCDay();
@@ -63,7 +66,7 @@ export default function GameCalendar({
           <span className="text-base font-bold">
             {year}년 {month}월
           </span>
-          {games.length > 0 && (
+          {hasResults && (
             <span className="text-xs text-[#737373]">
               {record.승}승 {record.무 > 0 && `${record.무}무 `}
               {record.패}패
@@ -147,6 +150,7 @@ export default function GameCalendar({
               )}
               {gamesByDate.get(date)?.map((g) => {
                 const result = getResult(g, teamCode);
+                if (!result) return null;
                 return (
                   <span
                     key={g.id}
@@ -182,21 +186,33 @@ export default function GameCalendar({
                   <span className="text-sm font-bold">{game.series}</span>
                 )}
                 <span className="text-sm text-[#737373]">
-                  {month}월 {Number(game.date.slice(8))}일 · {game.time} ·{" "}
+                  {month}월 {Number(game.date.slice(8))}일 ·{" "}
+                  {game.time && `${game.time} · `}
                   {home.stadium}
                 </span>
                 <span className="text-lg font-bold">
                   {/* 좁은 화면에서는 캐릭터와 한 줄에 들어가도록 짧은 이름을 쓴다. */}
                   <span className="sm:hidden">{away.short}</span>
                   <span className="hidden sm:inline">{away.name}</span>{" "}
-                  {game.awayScore} <span className="text-[#737373]">:</span>{" "}
-                  {game.homeScore}{" "}
+                  {game.awayScore !== null && `${game.awayScore} `}
+                  <span className="text-[#737373]">:</span>{" "}
+                  {game.homeScore !== null && `${game.homeScore} `}
                   <span className="sm:hidden">{home.short}</span>
                   <span className="hidden sm:inline">{home.name}</span>
                 </span>
                 <span className="text-sm text-[#737373]">
                   원정 {away.short} · 홈 {home.short}
                 </span>
+                {game.homeScore === null && home.ticketUrl && (
+                  <a
+                    href={home.ticketUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-sm font-semibold underline underline-offset-2"
+                  >
+                    예매하기
+                  </a>
+                )}
               </div>
               {/* 왼쪽은 응원팀, 오른쪽은 마주 보도록 좌우 반전한 상대팀 */}
               <div className="flex shrink-0 items-end gap-1">
@@ -218,7 +234,7 @@ export default function GameCalendar({
         })
       ) : (
         <p className="text-sm text-[#737373]">
-          경기를 누르면 점수가 나와요.
+          경기가 있는 날을 누르면 자세히 나와요.
         </p>
       )}
     </div>

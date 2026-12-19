@@ -1,12 +1,15 @@
 import { describe, expect, it } from "vitest";
-import { GAMES, getGames, getLastGameDate, getResult } from "@/lib/games/games";
+import { GAMES, getGames, getLastGameDate, getResult, getStartDate } from "@/lib/games/games";
 import { TEAMS } from "@/lib/utils/teams";
 
-describe("2026 시즌 일정", () => {
-  it("정규시즌은 팀당 144경기다", () => {
+describe("시즌 일정", () => {
+  it("2026 정규시즌은 팀당 144경기다", () => {
     for (const { code } of TEAMS) {
       const played = GAMES.filter(
-        (g) => !g.series && (g.home === code || g.away === code),
+        (g) =>
+          !g.series &&
+          g.date < "2027" &&
+          (g.home === code || g.away === code),
       );
       expect(played).toHaveLength(144);
     }
@@ -19,9 +22,45 @@ describe("2026 시즌 일정", () => {
     expect(getGames(2026, 11)).toEqual(expect.arrayContaining(series));
   });
 
-  it("팀마다 마지막 경기 날이 다르다", () => {
-    expect(getLastGameDate("kt")).toBe("2026-11-08");
-    expect(getLastGameDate("nc") <= "2026-10-12").toBe(true);
+  it("2027 일정은 8/29까지 팀당 135경기, 675경기다", () => {
+    const next = GAMES.filter((g) => g.date >= "2027");
+
+    expect(next).toHaveLength(675);
+    expect(next.every((g) => g.homeScore === null && g.awayScore === null)).toBe(
+      true,
+    );
+    expect(getGames(2027, 3)[0].date).toBe("2027-03-20");
+    expect(getLastGameDate("lg")).toBe("2027-08-29");
+    for (const { code } of TEAMS) {
+      expect(
+        next.filter((g) => g.home === code || g.away === code),
+      ).toHaveLength(135);
+    }
+  });
+
+  it("팀마다 같은 날 두 번 뛰지 않는다", () => {
+    for (const { code } of TEAMS) {
+      const dates = GAMES.filter(
+        (g) => g.date >= "2027" && (g.home === code || g.away === code),
+      ).map((g) => g.date);
+      expect(new Set(dates).size).toBe(dates.length);
+    }
+  });
+
+  it("개막전은 3/20이고 시작 날은 오늘 이후 첫 경기다", () => {
+    expect(getStartDate("lg", "2026-12-19")).toBe("2027-03-20");
+    expect(getStartDate("lg", "2027-03-22")).toBe("2027-03-23");
+    expect(getStartDate("lg", "2027-12-01")).toBe("2027-08-29");
+  });
+
+  it("2026 팀마다 마지막 경기 날이 다르다", () => {
+    const last = (t: "kt" | "nc") =>
+      GAMES.filter(
+        (g) => g.date < "2027" && (g.home === t || g.away === t),
+      ).at(-1)!.date;
+
+    expect(last("kt")).toBe("2026-11-08");
+    expect(last("nc") <= "2026-10-12").toBe(true);
   });
 
   it("경기 id가 겹치지 않는다", () => {
@@ -38,6 +77,7 @@ describe("2026 시즌 일정", () => {
 
   it("응원팀 기준으로 승패를 가른다", () => {
     const [game] = GAMES;
+    expect(getResult(GAMES.at(-1)!, "lg")).toBeNull();
     const scored = { ...game, homeScore: 5, awayScore: 3 };
 
     expect(getResult(scored, game.home)).toBe("승");
