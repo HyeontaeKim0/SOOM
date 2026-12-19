@@ -123,7 +123,7 @@ export default function PostImagePicker({
     <div className="flex flex-col gap-2">
       <label className="text-sm font-bold text-[#333333]">
         이미지{" "}
-        <span className="text-xs text-[#a3a3a3] font-normal">
+        <span className="text-xs text-[#737373] font-normal">
           (최대 {BOARD_POST_IMAGES_MAX}장, JPG/PNG/WEBP, 5MB 이하)
         </span>
       </label>

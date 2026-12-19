@@ -98,7 +98,7 @@ export default function Step1({ data, onChange }: Step1Props) {
               onChange({ title: e.target.value });
           }}
           placeholder="예: 북한산 백운대 새벽 등반"
-          className="w-full px-4 py-3 rounded-xl border border-[#e5e5e5] bg-white text-sm text-[#111111] placeholder:text-[#a3a3a3] focus:outline-none focus:border-signature transition-colors"
+          className="w-full px-4 py-3 rounded-xl border border-[#e5e5e5] bg-white text-sm text-[#111111] placeholder:text-[#737373] focus:outline-none focus:border-signature transition-colors"
         />
       </section>
 
@@ -120,7 +120,7 @@ export default function Step1({ data, onChange }: Step1Props) {
           }}
           placeholder={`어떤 분위기의 모임인지, 무엇을 함께할지 적어주세요.\n\n예) 동트는 백운대 정상에서 일출 보고 내려옵니다. 5시간 코스, 가벼운 등산 경험 있는 분 환영해요.`}
           rows={5}
-          className="w-full px-4 py-3 rounded-xl border border-[#e5e5e5] bg-white text-sm text-[#111111] placeholder:text-[#a3a3a3] resize-none focus:outline-none focus:border-signature transition-colors"
+          className="w-full px-4 py-3 rounded-xl border border-[#e5e5e5] bg-white text-sm text-[#111111] placeholder:text-[#737373] resize-none focus:outline-none focus:border-signature transition-colors"
         />
       </section>
 

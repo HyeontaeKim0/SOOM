@@ -66,7 +66,7 @@ function ReplyForm({
         className="w-full bg-transparent text-sm text-[#111111] placeholder-[#a3a3a3] focus:outline-none resize-none leading-relaxed"
       />
       <div className="flex items-center justify-between">
-        <span className="text-xs text-[#a3a3a3]">{content.length}/500</span>
+        <span className="text-xs text-[#737373]">{content.length}/500</span>
         <div className="flex gap-2">
           <button
             onClick={onCancel}
@@ -200,7 +200,7 @@ function CommentItem({
               {comment.content}
             </p>
 
-            <span className="text-xs text-[#a3a3a3] mt-1">
+            <span className="text-xs text-[#737373] mt-1">
               {formatRelativeTime(comment.createdAt)}
             </span>
             <div className="flex items-center gap-2 mt-1">
@@ -221,7 +221,7 @@ function CommentItem({
                 <button
                   onClick={deleteModalState.open}
                   disabled={isDeleting}
-                  className="text-xs text-[#a3a3a3] hover:text-red-400 transition-colors disabled:opacity-50"
+                  className="text-xs text-[#737373] hover:text-red-400 transition-colors disabled:opacity-50"
                 >
                   삭제
                 </button>
@@ -451,7 +451,7 @@ export default function CommentSection({
             className="w-full bg-transparent text-sm text-[#111111] placeholder-[#a3a3a3] focus:outline-none resize-none leading-relaxed"
           />
           <div className="flex items-center justify-between">
-            <span className="text-xs text-[#a3a3a3]">{content.length}/500</span>
+            <span className="text-xs text-[#737373]">{content.length}/500</span>
             <button
               onClick={handleSubmitRoot}
               disabled={!content.trim() || isSubmitting}
@@ -463,7 +463,7 @@ export default function CommentSection({
         </div>
       ) : (
         <div className="flex flex-col items-center gap-3 py-5 bg-[#fafafa] rounded-xl border border-[#e5e5e5]">
-          <p className="text-sm text-[#a3a3a3]">
+          <p className="text-sm text-[#737373]">
             {currentUserId
               ? "댓글을 쓰려면 응원팀을 먼저 골라주세요."
               : "댓글을 작성하려면 로그인이 필요합니다."}
@@ -480,7 +480,7 @@ export default function CommentSection({
 
       {/* 댓글 목록 */}
       {comments.length === 0 ? (
-        <div className="text-center py-8 text-sm text-[#a3a3a3]">
+        <div className="text-center py-8 text-sm text-[#737373]">
           첫 번째 댓글을 남겨보세요 :)
         </div>
       ) : (

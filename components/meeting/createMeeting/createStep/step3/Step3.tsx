@@ -215,7 +215,7 @@ export default function Step3({ data, onChange }: Step3Props) {
               value={feeAmount}
               onChange={(e) => handleFeeAmountChange(e.target.value)}
               placeholder="참가비를 입력해주세요 (원)"
-              className="w-full px-4 py-3 rounded-xl border border-[#e5e5e5] bg-white text-sm text-[#111111] placeholder:text-[#a3a3a3] focus:outline-none focus:border-signature transition-colors"
+              className="w-full px-4 py-3 rounded-xl border border-[#e5e5e5] bg-white text-sm text-[#111111] placeholder:text-[#737373] focus:outline-none focus:border-signature transition-colors"
             />
           </div>
         )}
@@ -286,7 +286,7 @@ export default function Step3({ data, onChange }: Step3Props) {
               onChange={(e) => setTagInput(e.target.value)}
               onKeyDown={handleTagKeyDown}
               placeholder="태그 입력 후 엔터"
-              className="flex-1 min-w-[120px] text-sm text-[#111111] placeholder:text-[#a3a3a3] outline-none bg-transparent"
+              className="flex-1 min-w-[120px] text-sm text-[#111111] placeholder:text-[#737373] outline-none bg-transparent"
             />
           )}
         </div>

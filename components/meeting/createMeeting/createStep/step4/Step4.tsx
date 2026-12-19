@@ -114,12 +114,12 @@ export default function Step4({ data }: Step4Props) {
 
           {/* Title & Description */}
           <h2
-            className={`text-xl font-bold mb-2 ${data.title ? "text-[#111111]" : "text-[#a3a3a3]"}`}
+            className={`text-xl font-bold mb-2 ${data.title ? "text-[#111111]" : "text-[#737373]"}`}
           >
             {data.title || "모임 제목을 입력해주세요"}
           </h2>
           <p
-            className={`text-sm mb-6 ${data.description ? "text-[#444444]" : "text-[#a3a3a3]"}`}
+            className={`text-sm mb-6 ${data.description ? "text-[#444444]" : "text-[#737373]"}`}
           >
             {data.description || "소개글을 입력해주세요"}
           </p>

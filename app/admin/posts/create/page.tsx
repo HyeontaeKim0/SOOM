@@ -99,7 +99,7 @@ export default function AdminNoticeCreatePage() {
             maxLength={100}
             className="w-full rounded-xl border border-[#e5e5e5] px-4 py-3 text-sm text-[#111111] placeholder-[#a3a3a3] focus:border-[#000000] focus:outline-none transition-colors"
           />
-          <div className="text-right text-xs text-[#a3a3a3]">
+          <div className="text-right text-xs text-[#737373]">
             {title.length}/100
           </div>
         </div>
@@ -118,7 +118,7 @@ export default function AdminNoticeCreatePage() {
             rows={12}
             className="w-full resize-none rounded-xl border border-[#e5e5e5] px-4 py-3 text-sm leading-relaxed text-[#111111] placeholder-[#a3a3a3] focus:border-[#000000] focus:outline-none transition-colors"
           />
-          <div className="text-right text-xs text-[#a3a3a3]">
+          <div className="text-right text-xs text-[#737373]">
             {content.length}/3000
           </div>
         </div>
@@ -126,7 +126,7 @@ export default function AdminNoticeCreatePage() {
         <div className="flex flex-col gap-2">
           <label className="text-sm font-bold text-[#333333]">
             태그{" "}
-            <span className="text-xs font-normal text-[#a3a3a3]">
+            <span className="text-xs font-normal text-[#737373]">
               (최대 5개, Enter 또는 쉼표로 추가)
             </span>
           </label>

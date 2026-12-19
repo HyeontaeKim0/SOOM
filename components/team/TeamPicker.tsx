@@ -36,6 +36,10 @@ export default function TeamPicker({
 
   return (
     <div className="flex flex-col gap-3">
+      <p className="text-sm text-[#525252]">
+        응원팀을 고르면 우리 팀 경기 일정과 팬 커뮤니티가 열려요. 읽기는 로그인
+        없이 되고, 글쓰기는 로그인 후에 할 수 있어요.
+      </p>
       <div className="grid grid-cols-2 gap-2">
         {TEAMS.map((team) => (
           <button

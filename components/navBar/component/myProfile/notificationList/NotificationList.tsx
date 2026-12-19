@@ -80,7 +80,7 @@ function NotificationListItem({
               </p>
             )}
 
-            <p className="mt-2 text-[10px] text-[#a3a3a3]">
+            <p className="mt-2 text-[10px] text-[#737373]">
               {formatRelativeTime(notification.createdAt)}
             </p>
           </div>

@@ -120,7 +120,7 @@ function CreateBoardForm() {
               maxLength={100}
               className="w-full border border-[#e5e5e5] rounded-xl px-4 py-3 text-sm text-[#111111] placeholder-[#a3a3a3] focus:outline-none focus:border-signature transition-colors"
             />
-            <div className="text-right text-xs text-[#a3a3a3]">
+            <div className="text-right text-xs text-[#737373]">
               {title.length}/100
             </div>
           </div>
@@ -141,7 +141,7 @@ function CreateBoardForm() {
               rows={12}
               className="w-full border border-[#e5e5e5] rounded-xl px-4 py-3 text-sm text-[#111111] placeholder-[#a3a3a3] focus:outline-none focus:border-signature transition-colors resize-none leading-relaxed"
             />
-            <div className="text-right text-xs text-[#a3a3a3]">
+            <div className="text-right text-xs text-[#737373]">
               {content.length}/3000
             </div>
           </div>
@@ -150,7 +150,7 @@ function CreateBoardForm() {
           <div className="flex flex-col gap-2">
             <label className="text-sm font-bold text-[#333333]">
               태그{" "}
-              <span className="text-xs text-[#a3a3a3] font-normal">
+              <span className="text-xs text-[#737373] font-normal">
                 (최대 5개, Enter 또는 쉼표로 추가)
               </span>
             </label>

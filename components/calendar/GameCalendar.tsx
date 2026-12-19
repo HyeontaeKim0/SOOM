@@ -17,6 +17,7 @@ export default function GameCalendar({
   /** KST 기준 YYYY-MM-DD. 서버에서 받아 하이드레이션 불일치를 막는다. */
   today: string;
 }) {
+  const mine = findTeam(teamCode)!;
   const start = getStartDate(teamCode, today);
   const [year, setYear] = useState(Number(start.slice(0, 4)));
   const [month, setMonth] = useState(Number(start.slice(5, 7)));
@@ -91,7 +92,10 @@ export default function GameCalendar({
           홈 경기
         </span>
         <span className="flex items-center gap-1">
-          <span className="rounded-sm border border-signature bg-signature px-1 text-[10px] font-bold leading-4 text-white">
+          <span
+            style={{ backgroundColor: mine.color, borderColor: mine.color }}
+            className="rounded-sm border px-1 text-[10px] font-bold leading-4 text-white"
+          >
             상대
           </span>
           원정 경기
@@ -124,14 +128,15 @@ export default function GameCalendar({
               onClick={() => setSelected(date)}
               className={`flex flex-col items-center gap-1 bg-white min-h-16 py-1.5 ${
                 dayGame ? "cursor-pointer" : ""
-              } ${date === selected ? "outline-2 -outline-offset-2 outline-signature" : ""}`}
+              } ${date === selected ? "outline-2 -outline-offset-2" : ""}`}
+              style={date === selected ? { outlineColor: mine.color } : undefined}
             >
               <span
                 className={`text-xs ${
                   date === today
                     ? "font-bold underline underline-offset-4"
                     : date < today
-                      ? "text-[#a3a3a3]"
+                      ? "text-[#737373]"
                       : ""
                 }`}
               >
@@ -142,8 +147,13 @@ export default function GameCalendar({
                   className={`rounded-sm border px-1 text-[11px] font-bold leading-5 ${
                     isHome
                       ? "bg-white text-[#111111] border-[#a3a3a3]"
-                      : "bg-signature text-white border-signature"
+                      : "text-white"
                   }`}
+                  style={
+                    isHome
+                      ? undefined
+                      : { backgroundColor: mine.color, borderColor: mine.color }
+                  }
                 >
                   {opponent.short}
                 </span>
@@ -157,7 +167,7 @@ export default function GameCalendar({
                     className={`text-[11px] leading-none ${
                       result === "승"
                         ? "font-bold text-[#111111]"
-                        : "text-[#a3a3a3]"
+                        : "text-[#737373]"
                     }`}
                   >
                     {result}
@@ -173,7 +183,6 @@ export default function GameCalendar({
         selectedGames.map((game) => {
           const home = findTeam(game.home)!;
           const away = findTeam(game.away)!;
-          const mine = findTeam(teamCode)!;
           const rival = game.home === teamCode ? away : home;
 
           return (

@@ -370,7 +370,7 @@ export default function BoardDetailClient({
               />
             )}
           </div>
-          <p className="text-xs text-[#a3a3a3]">
+          <p className="text-xs text-[#737373]">
             최대 5개, Enter 또는 쉼표로 추가
           </p>
         </div>
