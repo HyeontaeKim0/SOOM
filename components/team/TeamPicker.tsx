@@ -36,10 +36,6 @@ export default function TeamPicker({
 
   return (
     <div className="flex flex-col gap-3">
-      <p className="text-sm text-[#525252]">
-        응원팀을 고르면 우리 팀 경기 일정과 팬 커뮤니티가 열려요. 읽기는 로그인
-        없이 되고, 글쓰기는 로그인 후에 할 수 있어요.
-      </p>
       <div className="grid grid-cols-2 gap-2">
         {TEAMS.map((team) => (
           <button
@@ -48,10 +44,17 @@ export default function TeamPicker({
             disabled={isPending}
             aria-pressed={selected === team.code}
             onClick={() => handleSelect(team.code)}
+            // 선택한 팀은 그 팀 색으로 표시한다. hover는 --team-color로 같은 색을 쓴다.
+            style={
+              {
+                "--team-color": team.color,
+                borderColor: selected === team.code ? team.color : undefined,
+              } as React.CSSProperties
+            }
             className={`flex flex-col items-center overflow-hidden rounded-lg border-2 bg-white transition-colors cursor-pointer disabled:opacity-50 ${
               selected === team.code
-                ? "border-signature"
-                : "border-[#d4d4d4] hover:border-signature"
+                ? ""
+                : "border-[#d4d4d4] hover:border-(--team-color)"
             }`}
           >
             <Image
@@ -61,10 +64,13 @@ export default function TeamPicker({
               className="h-32 w-auto pt-2"
             />
             <span
-              className={`w-full py-2 text-sm font-bold ${
+              style={
                 selected === team.code
-                  ? "bg-signature text-white"
-                  : "text-[#111111]"
+                  ? { backgroundColor: team.color }
+                  : undefined
+              }
+              className={`w-full py-2 text-sm font-bold ${
+                selected === team.code ? "text-white" : "text-[#111111]"
               }`}
             >
               {team.name}
