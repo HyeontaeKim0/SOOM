@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 
 import { getSiteUrl } from "@/lib/utils/siteUrl";
+import { STADIUMS } from "@/lib/utils/stadiums";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = getSiteUrl();
@@ -16,6 +17,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "hourly",
       priority: 0.9,
     },
+    {
+      url: `${base}/stadium`,
+      changeFrequency: "weekly" as const,
+      priority: 0.7,
+    },
+    ...STADIUMS.map((stadium) => ({
+      url: `${base}/stadium/${stadium.id}`,
+      changeFrequency: "weekly" as const,
+      priority: 0.6,
+    })),
     {
       url: `${base}/meeting`,
       changeFrequency: "daily",

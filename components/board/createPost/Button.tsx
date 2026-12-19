@@ -9,8 +9,13 @@ import { SquarePen } from "lucide-react";
 
 export default function CreatePostButton({
   compact = false,
+  href = "/board/create",
+  label = "+ 글쓰기",
 }: {
   compact?: boolean;
+  /** 카테고리·태그를 미리 채운 글쓰기 주소 */
+  href?: string;
+  label?: string;
 }) {
   const router = useRouter();
   const { data: session } = useSession();
@@ -18,7 +23,7 @@ export default function CreatePostButton({
 
   const handlePress = () => {
     if (session) {
-      router.push("/board/create");
+      router.push(href);
     } else {
       loginModalState.open();
     }
@@ -45,7 +50,7 @@ export default function CreatePostButton({
         className="bg-[#111111] text-white rounded-xl w-full h-[50px]"
         onPress={handlePress}
       >
-        + 글쓰기
+        {label}
       </Button>
       <SSOModal state={loginModalState} />
     </>

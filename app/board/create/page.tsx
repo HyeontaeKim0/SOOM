@@ -1,17 +1,37 @@
 "use client";
 
 import { useState, KeyboardEvent } from "react";
-import { useRouter } from "next/navigation";
+import { Suspense } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
 import { BOARD_CATEGORY_LABELS } from "@/lib/utils/BoardCategories";
 import PostImagePicker from "@/components/board/PostImagePicker";
 
 export default function CreateBoardPage() {
+  // useSearchParams는 Suspense 안에서 써야 한다.
+  return (
+    <Suspense>
+      <CreateBoardForm />
+    </Suspense>
+  );
+}
+
+function CreateBoardForm() {
   const router = useRouter();
-  const [category, setCategory] = useState("");
+  // /board/create?category=food&tag=잠실야구장 처럼 미리 채워서 들어올 수 있다.
+  const params = useSearchParams();
+  const presetCategory = params.get("category") ?? "";
+  const presetTag = (params.get("tag") ?? "").trim().replace(/^#/, "");
+  const [category, setCategory] = useState(
+    presetCategory !== "notice" && presetCategory in BOARD_CATEGORY_LABELS
+      ? presetCategory
+      : "",
+  );
   const [title, setTitle] = useState("");
   const [content, setContent] = useState("");
   const [tagInput, setTagInput] = useState("");
-  const [tags, setTags] = useState<string[]>([]);
+  const [tags, setTags] = useState<string[]>(
+    presetTag && presetTag.length <= 20 ? [presetTag] : [],
+  );
   const [images, setImages] = useState<string[]>([]);
   const [isLoading, setIsLoading] = useState(false);
   const handleTagKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {

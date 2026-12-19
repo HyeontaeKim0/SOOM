@@ -17,9 +17,15 @@ export type BoardCommentLikeResult = {
   commentLikeCount: number;
 };
 
-export async function getBoardPosts(category?: string) {
+export async function getBoardPosts(category?: string, tag?: string) {
   return prisma.boardPost.findMany({
-    where: category ? { category } : undefined,
+    where:
+      category || tag
+        ? {
+            ...(category ? { category } : {}),
+            ...(tag ? { tags: { has: tag } } : {}),
+          }
+        : undefined,
     orderBy: { createdAt: "desc" },
     include: {
       author: { select: authorSelect },

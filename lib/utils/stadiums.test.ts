@@ -1,0 +1,39 @@
+import { describe, expect, it } from "vitest";
+import {
+  findStadium,
+  getMapLink,
+  getStadiumByTeam,
+  getStadiumTeams,
+  STADIUMS,
+} from "@/lib/utils/stadiums";
+import { TEAMS } from "@/lib/utils/teams";
+
+describe("구장", () => {
+  it("모든 팀이 구장과 이어진다", () => {
+    for (const team of TEAMS) {
+      expect(getStadiumByTeam(team.code)).toBeDefined();
+    }
+  });
+
+  it("id가 겹치지 않고 이름은 태그 길이(20자) 이내다", () => {
+    expect(new Set(STADIUMS.map((s) => s.id)).size).toBe(STADIUMS.length);
+    for (const stadium of STADIUMS) {
+      expect(stadium.name.length).toBeLessThanOrEqual(20);
+    }
+  });
+
+  it("잠실은 LG와 두산이 함께 쓴다", () => {
+    const jamsil = findStadium("jamsil")!;
+
+    expect(getStadiumTeams(jamsil).map((t) => t.code).sort()).toEqual([
+      "doosan",
+      "lg",
+    ]);
+  });
+
+  it("지도 링크는 검색어를 인코딩한다", () => {
+    expect(getMapLink(findStadium("jamsil")!)).toBe(
+      `https://map.kakao.com/link/search/${encodeURIComponent("잠실야구장")}`,
+    );
+  });
+});

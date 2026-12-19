@@ -4,6 +4,7 @@ export const BOARD_CATEGORY_LABELS: Record<string, string> = {
   free: "자유",
   game: "경기토크",
   review: "직관후기",
+  food: "구장먹거리",
   mate: "직관메이트",
   question: "질문",
   info: "직관꿀팁",
