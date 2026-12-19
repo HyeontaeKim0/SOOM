@@ -30,7 +30,7 @@ export default async function StadiumListPage() {
     <div className="flex flex-1 bg-[#ffffff] font-sans w-full">
       <div className="flex flex-col gap-4 w-full max-w-3xl mx-auto px-4 py-5 md:py-10 md:px-6">
         <div className="flex flex-col gap-1">
-          <h1 className="text-xl md:text-2xl text-text-signature font-bold">
+          <h1 className="text-xl md:text-2xl text-text-signature font-title font-normal">
             구장
           </h1>
           <p className="text-sm text-[#737373]">

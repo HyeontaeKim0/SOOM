@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Black_Han_Sans, Geist, Geist_Mono } from "next/font/google";
 import NavBar from "@/components/navBar/NavBar";
 import BottomNav from "@/components/navBar/BottomNav";
 
@@ -19,6 +19,13 @@ const geistSans = Geist({
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
+});
+
+// 제목 전용 글꼴. 한글 조각은 글자가 쓰일 때만 내려받는다.
+const headingFont = Black_Han_Sans({
+  variable: "--font-heading",
+  weight: "400",
+  preload: false,
 });
 
 export const metadata: Metadata = {
@@ -65,7 +72,7 @@ export default async function RootLayout({
   return (
     <html
       lang="ko"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} ${headingFont.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col bg-[#ffffff] pb-16 md:pb-0">
         <AuthSessionProvider>

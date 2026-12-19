@@ -105,7 +105,7 @@ export default async function BoardPage({
           {/* 타이틀 */}
           <div className="flex flex-col">
             <div className="flex items-center gap-2">
-              <h1 className="text-xl md:text-2xl text-text-signature font-bold mt-1">
+              <h1 className="text-xl md:text-2xl text-text-signature font-title font-normal mt-1">
                 {category
                   ? (BOARD_FILTER_LABELS[category] ?? category)
                   : "전체 게시판"}

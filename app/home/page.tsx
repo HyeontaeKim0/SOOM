@@ -30,7 +30,7 @@ export default async function HomePage() {
         {team ? (
           <>
             <div className="flex items-center justify-between gap-2">
-              <h1 className="text-xl md:text-2xl text-text-signature font-bold">
+              <h1 className="text-xl md:text-2xl text-text-signature font-title font-normal">
                 {team.name} 캘린더
               </h1>
               <Link href="/team" className="text-sm text-[#737373] underline">
@@ -48,7 +48,7 @@ export default async function HomePage() {
           </>
         ) : (
           <>
-            <h1 className="text-xl md:text-2xl text-text-signature font-bold">
+            <h1 className="text-xl md:text-2xl text-text-signature font-title font-normal">
               응원팀을 골라주세요
             </h1>
             <TeamPicker />

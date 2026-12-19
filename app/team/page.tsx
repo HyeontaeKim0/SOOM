@@ -24,7 +24,7 @@ export default async function TeamPage({
   return (
     <div className="flex flex-1 w-full">
       <div className="flex flex-col gap-4 w-full max-w-md mx-auto px-4 py-8">
-        <h1 className="text-xl font-bold">응원팀을 골라주세요</h1>
+        <h1 className="text-xl font-title font-normal">응원팀을 골라주세요</h1>
         <TeamPicker
           selected={selected}
           next={next && NEXT_PATHS.includes(next) ? next : "/home"}

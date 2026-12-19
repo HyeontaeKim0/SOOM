@@ -18,8 +18,7 @@ export default function NextGameCard({
   const mine = findTeam(teamCode)!;
   const rival = findTeam(isHome ? game.away : game.home)!;
   const stadium = findTeam(game.home)!.stadium;
-  const weekday =
-    WEEKDAYS[new Date(`${game.date}T00:00:00Z`).getUTCDay()];
+  const weekday = WEEKDAYS[new Date(`${game.date}T00:00:00Z`).getUTCDay()];
   const [, month, day] = game.date.split("-").map(Number);
 
   return (
@@ -32,20 +31,27 @@ export default function NextGameCard({
       }}
       className="flex items-center justify-between gap-4 rounded-sm border-l-4 p-4 text-[#111111]"
     >
-      <div className="flex shrink-0 flex-col gap-2">
-        <span className="text-sm font-semibold text-[#525252]">
-          {isOpening ? `${mine.short} 개막전` : "다음 경기"}
-        </span>
+      <div className="flex shrink-0 items-baseline">
+        {/* 이 글꼴은 숫자가 영문 대문자보다 작아 보여서, 숫자를 더 크게 둔다. */}
         <span
           style={{ color: mine.color }}
-          className="text-4xl font-bold leading-none"
+          className="font-title font-normal leading-none"
         >
-          {daysLeft === 0 ? "D-DAY" : `D-${daysLeft}`}
+          {daysLeft === 0 ? (
+            <span className="text-4xl">D-DAY</span>
+          ) : (
+            <>
+              <span className="text-4xl">D-</span>
+              <span className="text-[50px]">{daysLeft}</span>
+            </>
+          )}
         </span>
       </div>
       <div className="flex min-w-0 flex-col items-end gap-1 text-right">
         <span className="text-sm text-[#525252]">vs</span>
-        <span className="text-xl font-bold leading-tight">{rival.name}</span>
+        <span className="font-title text-xl font-normal leading-tight">
+          {rival.name}
+        </span>
         <span className="text-sm text-[#525252]">
           {month}월 {day}일({weekday}) · {game.time && `${game.time} · `}
           {stadium} · {isHome ? "홈" : "원정"}

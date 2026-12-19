@@ -49,7 +49,7 @@ export default async function StadiumPage({
           ← 구장 목록
         </Link>
         <div className="flex flex-col gap-1">
-          <h1 className="text-xl md:text-2xl text-text-signature font-bold">
+          <h1 className="text-xl md:text-2xl text-text-signature font-title font-normal">
             {stadium.name}
           </h1>
           <p className="text-sm text-[#737373]">
