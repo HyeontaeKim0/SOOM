@@ -32,6 +32,9 @@ export default function GameCalendar({
     gamesByDate.set(game.date, [...(gamesByDate.get(game.date) ?? []), game]);
   }
 
+  const record = { 승: 0, 무: 0, 패: 0 };
+  for (const g of games) record[getResult(g, teamCode)]++;
+
   const prefix = `${year}-${String(month).padStart(2, "0")}`;
   const firstWeekday = new Date(Date.UTC(year, month - 1, 1)).getUTCDay();
   const days = new Date(Date.UTC(year, month, 0)).getUTCDate();
@@ -56,9 +59,17 @@ export default function GameCalendar({
         >
           <ChevronLeft className="w-5 h-5" />
         </button>
-        <span className="text-base font-bold">
-          {year}년 {month}월
-        </span>
+        <div className="flex flex-col items-center gap-0.5">
+          <span className="text-base font-bold">
+            {year}년 {month}월
+          </span>
+          {games.length > 0 && (
+            <span className="text-xs text-[#737373]">
+              {record.승}승 {record.무 > 0 && `${record.무}무 `}
+              {record.패}패
+            </span>
+          )}
+        </div>
         <button
           type="button"
           onClick={() => move(1)}
@@ -68,6 +79,21 @@ export default function GameCalendar({
           <ChevronRight className="w-5 h-5" />
         </button>
       </div>
+
+      <p className="flex items-center justify-end gap-3 text-xs text-[#737373]">
+        <span className="flex items-center gap-1">
+          <span className="rounded-sm border border-[#a3a3a3] bg-white px-1 text-[10px] font-bold leading-4 text-[#111111]">
+            상대
+          </span>
+          홈 경기
+        </span>
+        <span className="flex items-center gap-1">
+          <span className="rounded-sm border border-signature bg-signature px-1 text-[10px] font-bold leading-4 text-white">
+            상대
+          </span>
+          원정 경기
+        </span>
+      </p>
 
       <div className="grid grid-cols-7 gap-px bg-[#e5e5e5] border border-[#e5e5e5]">
         {WEEKDAYS.map((weekday) => (
@@ -112,8 +138,8 @@ export default function GameCalendar({
                 <span
                   className={`rounded-sm border px-1 text-[11px] font-bold leading-5 ${
                     isHome
-                      ? "bg-signature text-white border-signature"
-                      : "bg-white text-[#111111] border-[#a3a3a3]"
+                      ? "bg-white text-[#111111] border-[#a3a3a3]"
+                      : "bg-signature text-white border-signature"
                   }`}
                 >
                   {opponent.short}
