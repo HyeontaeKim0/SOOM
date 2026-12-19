@@ -21,8 +21,9 @@ export function toPublicAuthor(
       role: author.role,
       team,
     }),
-    role: author.role,
-    team: author.role === "ADMIN" ? null : (team ?? null),
+    // 팀을 달고 쓴 관리자 글은 일반 팬과 같게 내려간다(공지·자동 글은 팀이 없다).
+    role: author.role === "ADMIN" && !team ? "ADMIN" : "USER",
+    team: team ?? null,
   };
 }
 

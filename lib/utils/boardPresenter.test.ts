@@ -39,15 +39,27 @@ describe("presentBoardPost", () => {
     expect(result.author.role).toBe("USER");
   });
 
-  it("글을 쓸 때의 팀을 내려주고, 관리자는 팀을 내려주지 않는다", () => {
-    const post = { ...rawPost, authorTeam: "kia" };
-    const admin = { id: AUTHOR_ID, role: "ADMIN" as const };
-
-    expect(presentBoardPost(post).author.team).toBe("kia");
-    expect(presentBoardPost({ ...post, author: admin }).author.team).toBeNull();
+  it("글을 쓸 때의 팀을 내려준다", () => {
+    expect(presentBoardPost({ ...rawPost, authorTeam: "kia" }).author.team).toBe(
+      "kia",
+    );
   });
 
-  it("관리자는 '관리자'로 표시한다", () => {
+  it("팀을 달고 쓴 관리자 글은 일반 팬처럼 내려간다", () => {
+    const { author } = presentBoardPost({
+      ...rawPost,
+      author: { id: AUTHOR_ID, role: "ADMIN" as const },
+      authorTeam: "kia",
+    });
+
+    expect(author.role).toBe("USER");
+    expect(author.team).toBe("kia");
+    expect(author.displayName).toBe(
+      presentBoardPost({ ...rawPost, authorTeam: "kia" }).author.displayName,
+    );
+  });
+
+  it("팀이 없는 관리자 글(공지·자동 글)은 '관리자'로 표시한다", () => {
     const result = presentBoardPost({
       ...rawPost,
       author: { id: AUTHOR_ID, role: "ADMIN" as const },

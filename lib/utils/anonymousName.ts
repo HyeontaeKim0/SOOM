@@ -21,7 +21,8 @@ export function getDisplayName(options: {
   nickname?: string | null;
   team?: string | null;
 }): string {
-  if (options.role === "ADMIN") return "관리자";
+  // 관리자도 응원팀을 달고 쓴 글·댓글은 일반 팬처럼 보인다. 공지·자동 글은 팀이 없어 "관리자"로 남는다.
+  if (options.role === "ADMIN" && !options.team) return "관리자";
   if (options.nickname) return options.nickname;
   return getAnonymousName(options.userId, options.team);
 }
