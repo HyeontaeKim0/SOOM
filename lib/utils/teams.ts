@@ -13,7 +13,7 @@ export const TEAMS = [
   { code: "doosan", name: "두산 베어스", mascot: "곰",
     short: "두산", stadium: "잠실", color: "#3b3a8f", ticketUrl: "https://nol.yanolja.com/ticket/genre/sports" },
   { code: "kt", name: "KT 위즈", mascot: "마법사",
-    short: "KT", stadium: "수원", color: "#d6001c", ticketUrl: "https://www.ticketlink.co.kr/sports/baseball" },
+    short: "KT", stadium: "수원", color: "#111111", ticketUrl: "https://www.ticketlink.co.kr/sports/baseball" },
   { code: "ssg", name: "SSG 랜더스", mascot: "랜더",
     short: "SSG", stadium: "인천", color: "#d4163c", ticketUrl: "https://ticket.ssg.com" },
   { code: "lotte", name: "롯데 자이언츠", mascot: "거인",
