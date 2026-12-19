@@ -1,5 +1,3 @@
-import Image from "next/image";
-import { TEAM_IMAGES } from "@/components/team/teamImages";
 import type { Game } from "@/lib/games/games";
 import { findTeam, type TeamCode } from "@/lib/utils/teams";
 
@@ -27,37 +25,31 @@ export default function NextGameCard({
   return (
     <section
       aria-label={isOpening ? "개막전" : "다음 경기"}
-      className="flex items-center justify-between gap-3 rounded-sm bg-signature p-4 text-white"
+      // 팀 색을 흰색에 옅게 섞은 배경. 어두운 팀 색에서도 글자가 잘 읽힌다.
+      style={{
+        backgroundColor: `color-mix(in srgb, ${mine.color} 14%, white)`,
+        borderColor: mine.color,
+      }}
+      className="flex items-center justify-between gap-4 rounded-sm border-l-4 p-4 text-[#111111]"
     >
-      <div className="flex min-w-0 flex-col gap-2">
-        <span className="text-sm font-semibold text-[#d4d4d4]">
+      <div className="flex shrink-0 flex-col gap-2">
+        <span className="text-sm font-semibold text-[#525252]">
           {isOpening ? `${mine.short} 개막전` : "다음 경기"}
         </span>
-        <span className="text-4xl font-bold leading-none">
+        <span
+          style={{ color: mine.color }}
+          className="text-4xl font-bold leading-none"
+        >
           {daysLeft === 0 ? "D-DAY" : `D-${daysLeft}`}
         </span>
-        <span className="text-base font-bold">
-          vs {rival.name}
-        </span>
-        <span className="text-sm text-[#d4d4d4]">
+      </div>
+      <div className="flex min-w-0 flex-col items-end gap-1 text-right">
+        <span className="text-sm text-[#525252]">vs</span>
+        <span className="text-xl font-bold leading-tight">{rival.name}</span>
+        <span className="text-sm text-[#525252]">
           {month}월 {day}일({weekday}) · {game.time && `${game.time} · `}
           {stadium} · {isHome ? "홈" : "원정"}
         </span>
-      </div>
-      {/* 왼쪽은 응원팀, 오른쪽은 마주 보도록 좌우 반전한 상대팀 */}
-      <div className="flex shrink-0 items-end gap-1">
-        <Image
-          src={TEAM_IMAGES[mine.code]}
-          alt=""
-          sizes="64px"
-          className="h-16 w-auto sm:h-20"
-        />
-        <Image
-          src={TEAM_IMAGES[rival.code]}
-          alt=""
-          sizes="64px"
-          className="h-16 w-auto -scale-x-100 sm:h-20"
-        />
       </div>
     </section>
   );
