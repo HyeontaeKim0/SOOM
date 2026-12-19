@@ -79,3 +79,11 @@ export function getResult(game: Game, team: TeamCode): "승" | "무" | "패" | n
     (game.homeScore - game.awayScore) * (game.home === team ? 1 : -1);
   return diff > 0 ? "승" : diff < 0 ? "패" : "무";
 }
+
+/** 개막전까지 남은 날. 개막일 당일은 0, 개막 뒤에는 null. today는 KST YYYY-MM-DD. */
+export function getDaysUntilOpening(today: string): number | null {
+  const opening = upcoming[0]?.date;
+  if (!opening || today > opening) return null;
+  const day = (s: string) => Date.parse(`${s}T00:00:00Z`);
+  return Math.round((day(opening) - day(today)) / 86_400_000);
+}
